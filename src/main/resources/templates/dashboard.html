@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Sanfra | Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="crest">RS</div>
+            <div>
+                <h2>REAL SANFRA</h2>
+                <span>GESTÃO DO CLUBE</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="/dashboard" class="active">⌂ Dashboard</a>
+            <a href="#">♙ Elenco</a>
+            <a href="#">⚽ Agenda de jogos</a>
+            <a href="#">▤ Financeiro</a>
+            <a href="#">▥ Estatísticas</a>
+            <a href="#">♧ Notificações</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>REAL SANFRA FC</span>
+            <small>Temporada 2026</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">CLUBE / DASHBOARD</span>
+                <h1>Painel de Controle</h1>
+            </div>
+            <div class="admin">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Diretoria</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">TEMPORADA 2026</span>
+                <h2>Bem-vindo ao Real Sanfra!</h2>
+                <p>Gerencie seu elenco, acompanhe os jogos e controle o clube.</p>
+            </div>
+            <div class="welcome-crest">RS</div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">VISÃO GERAL</span>
+                    <h2>Resumo do clube</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>JOGADORES CADASTRADOS</span>
+                    <strong>24</strong>
+                    <small>Atletas no elenco</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>CONFIRMADOS</span>
+                    <strong>18</strong>
+                    <small>Para o próximo jogo</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>JOGOS DISPUTADOS</span>
+                    <strong>12</strong>
+                    <small>Na temporada</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>SALDO DO CAIXA</span>
+                    <strong>R$ 850</strong>
+                    <small>Saldo demonstrativo</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <article class="panel next-game">
+                <div class="panel-heading">
+                    <span class="eyebrow">PRÓXIMO COMPROMISSO</span>
+                    <span class="status">AGENDADO</span>
+                </div>
+
+                <h2>Próximo jogo</h2>
+
+                <div class="match">
+                    <div class="team">
+                        <div class="team-crest">RS</div>
+                        <strong>REAL SANFRA</strong>
+                    </div>
+
+                    <span class="versus">VS</span>
+
+                    <div class="team">
+                        <div class="opponent-crest">FC</div>
+                        <strong>ADVERSÁRIO</strong>
+                    </div>
+                </div>
+
+                <div class="game-info">
+                    <span>◷ Domingo, 08:00</span>
+                    <span>⌖ Campo a definir</span>
+                </div>
+
+                <button class="primary-button">Ver detalhes do jogo</button>
+            </article>
+
+            <article class="panel results">
+                <div class="panel-heading">
+                    <span class="eyebrow">TEMPORADA 2026</span>
+                </div>
+                <h2>Últimos resultados</h2>
+
+                <div class="result-row">
+                    <span>Real Sanfra x União FC</span>
+                    <strong class="win">3 - 1</strong>
+                    <small>VITÓRIA</small>
+                </div>
+
+                <div class="result-row">
+                    <span>Real Sanfra x Atlético</span>
+                    <strong class="draw">2 - 2</strong>
+                    <small>EMPATE</small>
+                </div>
+
+                <div class="result-row">
+                    <span>Real Sanfra x Estrela</span>
+                    <strong class="loss">0 - 1</strong>
+                    <small>DERROTA</small>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="content-grid bottom-grid">
+
+            <article class="panel">
+                <span class="eyebrow">COMUNICADOS</span>
+                <h2>Avisos da diretoria</h2>
+
+                <div class="notice">
+                    <strong>Próximo treino</strong>
+                    <p>Horário e local serão divulgados em breve.</p>
+                </div>
+
+                <div class="notice">
+                    <strong>Uniformes</strong>
+                    <p>Verificar pendências de entrega dos uniformes.</p>
+                </div>
+            </article>
+
+            <article class="panel">
+                <span class="eyebrow">CONTROLE FINANCEIRO</span>
+                <h2>Pendências financeiras</h2>
+
+                <div class="finance-highlight">
+                    <strong>05</strong>
+                    <span>Atletas com mensalidades pendentes</span>
+                </div>
+
+                <div class="finance-footer">
+                    <span>Controle financeiro</span>
+                    <strong>Ver detalhes →</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <footer>
+            REAL SANFRA FC © 2026 — SISTEMA DE GESTÃO DO CLUBE
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

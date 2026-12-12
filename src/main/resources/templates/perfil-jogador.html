@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perfil do Jogador | Real Sanfra</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container perfil-container">
+
+    <h1>Perfil do Atleta</h1>
+    <p>Conheça os números e informações do jogador.</p>
+
+    <!-- CARTA DO JOGADOR -->
+    <div class="carta-jogador">
+
+        <div class="carta-topo">
+            <div class="carta-identificacao">
+                <span>REAL</span>
+                <strong>SANFRA</strong>
+            </div>
+
+            <div class="carta-posicao">
+                <span th:text="${jogador.posicao ?: 'ATLETA'}">ATLETA</span>
+            </div>
+        </div>
+
+        <div class="carta-foto">
+
+            <img th:if="${jogador.foto != null and !jogador.foto.isEmpty()}"
+                 th:src="@{/uploads/{foto}(foto=${jogador.foto})}"
+                 alt="Foto do jogador">
+
+            <div th:unless="${jogador.foto != null and !jogador.foto.isEmpty()}"
+                 class="carta-sem-foto"
+                 th:text="${jogador.nome.substring(0,1).toUpperCase()}">
+                J
+            </div>
+
+        </div>
+
+        <div class="carta-nome">
+            <h2 th:text="${jogador.nome}">Nome do Jogador</h2>
+
+            <span th:text="${jogador.apelido ?: 'REAL SANFRA'}">
+                Apelido
+            </span>
+        </div>
+
+        <div class="carta-divisor"></div>
+
+        <div class="carta-estatisticas">
+
+            <div>
+                <strong th:text="${jogador.gols}">0</strong>
+                <span>GOLS</span>
+            </div>
+
+            <div>
+                <strong th:text="${jogador.assistencias}">0</strong>
+                <span>ASSIST.</span>
+            </div>
+
+            <div>
+                <strong th:text="${jogador.jogosDisputados}">0</strong>
+                <span>JOGOS</span>
+            </div>
+
+            <div>
+                <strong th:text="${jogador.presencas}">0</strong>
+                <span>PRESENÇAS</span>
+            </div>
+
+        </div>
+
+        <div class="carta-rodape">
+            <span>REAL SANFRA</span>
+            <span>CLUBE DE FUTEBOL</span>
+        </div>
+
+    </div>
+
+    <!-- INFORMAÇÕES PESSOAIS -->
+    <div class="perfil-detalhes">
+
+        <h2 class="perfil-subtitulo">Informações pessoais</h2>
+
+        <div class="perfil-informacoes">
+
+            <p>
+                <strong>Nome completo:</strong>
+                <span th:text="${jogador.nome}">Nome</span>
+            </p>
+
+            <p>
+                <strong>Apelido:</strong>
+                <span th:text="${jogador.apelido ?: 'Não informado'}">Apelido</span>
+            </p>
+
+            <p>
+                <strong>Posição:</strong>
+                <span th:text="${jogador.posicao ?: 'Não informada'}">Posição</span>
+            </p>
+
+            <p>
+                <strong>Data de nascimento:</strong>
+                <span th:text="${jogador.dataNascimento != null ? #temporals.format(jogador.dataNascimento, 'dd/MM/yyyy') : 'Não informada'}">
+                    Data
+                </span>
+            </p>
+
+            <p>
+                <strong>Telefone:</strong>
+                <span th:text="${jogador.telefone ?: 'Não informado'}">Telefone</span>
+            </p>
+
+        </div>
+
+        <a th:href="@{/jogadores}" class="perfil-voltar">
+            Voltar ao elenco
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

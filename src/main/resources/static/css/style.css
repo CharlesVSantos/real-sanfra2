@@ -1,0 +1,841 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #14070D; /* Fundo escuro com nuance bordô */
+    color: #ffffff;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #240744; /* Roxo profundo do escudo */
+    border-right: 1px solid #3B0B6E;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 55px;
+}
+
+.crest, .welcome-crest, .team-crest, .opponent-crest {
+    background: #E5B317; /* Amarelo-ouro do escudo */
+    color: #240744;
+    font-weight: bold;
+    display: grid;
+    place-items: center;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+}
+
+.crest {
+    width: 48px;
+    height: 55px;
+    font-size: 19px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.brand span, .sidebar-footer small {
+    color: #cbb8e0;
+    font-size: 10px;
+}
+
+.menu-label, .eyebrow {
+    color: #E5B317;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.menu-label {
+    margin-bottom: 18px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar nav a {
+    color: #dfd3ec;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar nav a:hover, .sidebar nav a.active {
+    background: #6B1225; /* Bordô principal */
+    color: #E5B317; /* Amarelo-ouro */
+    border-left: 3px solid #E5B317;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-top: 1px solid #3B0B6E;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.breadcrumb {
+    color: #b89ea6;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+.admin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.admin small {
+    display: block;
+    color: #b89ea6;
+    margin-top: 4px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #E5B317;
+    color: #240744;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.welcome {
+    background: linear-gradient(115deg, #6B1225, #3B0B6E); /* Degradê Bordô para Roxo */
+    border: 1px solid #E5B317;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.welcome p {
+    color: #e6d7dc;
+    font-size: 13px;
+}
+
+.welcome-crest {
+    width: 85px;
+    height: 100px;
+    font-size: 30px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    margin-bottom: 17px;
+}
+
+.section-heading h2, .panel h2 {
+    font-size: 18px;
+    margin-top: 8px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.stat-card, .panel {
+    background: #230B14; /* Superfície bordô bem escuro */
+    border: 1px solid #4A1224;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.stat-card span {
+    font-size: 10px;
+    color: #c9b0b8;
+    display: block;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 29px;
+    color: #E5B317;
+    margin: 14px 0 7px;
+}
+
+.stat-card small {
+    color: #9e828c;
+    font-size: 11px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.status {
+    color: #E5B317;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.match {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.team-crest, .opponent-crest {
+    width: 55px;
+    height: 65px;
+    font-size: 19px;
+}
+
+.opponent-crest {
+    background: #3B0B6E; /* Roxo do escudo para diferenciar do dourado */
+    color: #ffffff;
+}
+
+.versus {
+    color: #E5B317;
+    font-weight: bold;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #c9b0b8;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.primary-button {
+    background: #E5B317;
+    color: #240744;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primary-button:hover {
+    background: #f5c838;
+}
+
+.result-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 7px;
+    padding: 16px 0;
+    border-bottom: 1px solid #4A1224;
+    font-size: 12px;
+}
+
+.result-row small {
+    grid-column: 1 / -1;
+    color: #9e828c;
+    font-size: 9px;
+}
+
+.win { color: #4acb84; }
+.draw { color: #E5B317; }
+.loss { color: #ff6b6b; }
+
+.notice {
+    padding: 16px 0;
+    border-bottom: 1px solid #4A1224;
+    font-size: 12px;
+}
+
+.notice p {
+    color: #c9b0b8;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.finance-highlight {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.finance-highlight strong {
+    color: #E5B317;
+    font-size: 42px;
+}
+
+.finance-highlight span {
+    color: #c9b0b8;
+    font-size: 12px;
+}
+
+.finance-footer {
+    border-top: 1px solid #4A1224;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.finance-footer strong {
+    color: #E5B317;
+}
+
+footer {
+    text-align: center;
+    color: #8f727b;
+    font-size: 9px;
+    padding: 25px 0;
+}
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+        border-right: none;
+        border-bottom: 1px solid #3B0B6E;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .sidebar nav a:hover, .sidebar nav a.active {
+        border-left: none;
+        border-bottom: 3px solid #E5B317;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .welcome-crest {
+        width: 55px;
+        height: 70px;
+        font-size: 20px;
+    }
+
+    .game-info {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 420px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 23px;
+    }
+
+    .admin {
+        font-size: 10px;
+    }
+}
+
+/* Cadastro de jogadores */
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 12px;
+    color: #ffffff;
+}
+
+.container h1 {
+    color: #E5B317;
+    margin-bottom: 10px;
+}
+
+.container p {
+    color: #c9b0b8;
+    margin-bottom: 25px;
+}
+
+.container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.container label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.container input,
+.container select {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #6B1225;
+    background: #14070D;
+    color: white;
+    font-size: 15px;
+}
+
+.container input:focus,
+.container select:focus {
+    outline: none;
+    border-color: #E5B317;
+}
+
+.container button {
+    margin-top: 20px;
+    padding: 14px;
+    background: #E5B317;
+    color: #240744;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container button:hover {
+    background: #f5c838;
+}
+
+.container a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #E5B317;
+    text-decoration: none;
+}
+
+/* Listagem de jogadores */
+
+.container table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+}
+
+.container th,
+.container td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #4A1224;
+}
+
+.container th {
+    color: #E5B317;
+}
+
+.container td {
+    color: #ffffff;
+}
+
+.botao-cadastro {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #E5B317;
+    color: #240744 !important;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.botao-excluir {
+    background: #82162C;
+    color: white;
+    border: 1px solid #b82341;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background: #a31c37;
+}
+
+/* Perfil do atleta */
+
+.perfil-container {
+    max-width: 850px;
+}
+
+.perfil-card {
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #4A1224;
+}
+
+.perfil-avatar {
+    width: 150px;
+    height: 180px;
+    min-width: 150px;
+    overflow: hidden;
+    border: 4px solid #E5B317;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #3B0B6E, #6B1225);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.perfil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.perfil-avatar span {
+    font-size: 48px;
+    font-weight: bold;
+    color: #E5B317;
+}
+
+.perfil-info h2 {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.perfil-posicao {
+    display: inline-block;
+    background: #6B1225;
+    color: #E5B317;
+    border: 1px solid #E5B317;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.perfil-dados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.perfil-dado-item {
+    background: #14070D;
+    border: 1px solid #4A1224;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.perfil-dado-item span {
+    display: block;
+    font-size: 11px;
+    color: #c9b0b8;
+    margin-bottom: 6px;
+}
+
+.perfil-dado-item strong {
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.perfil-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.perfil-stat-box {
+    background: linear-gradient(145deg, #3B0B6E, #240744);
+    border: 1px solid #59169e;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+
+.perfil-stat-box strong {
+    display: block;
+    font-size: 26px;
+    color: #E5B317;
+    margin-bottom: 4px;
+}
+
+.perfil-stat-box span {
+    font-size: 11px;
+    color: #dfd3ec;
+}
+
+.perfil-acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #4A1224;
+}
+
+@media (max-width: 700px) {
+    .perfil-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .perfil-dados {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .perfil-acoes {
+        flex-direction: column;
+    }
+}
+
+/* Ações da listagem de jogadores */
+
+.acoes-jogador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.acoes-jogador a,
+.acoes-jogador button {
+    display: inline-block;
+    padding: 9px 12px;
+    margin: 0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.acoes-jogador form {
+    display: inline;
+    margin: 0;
+}
+
+/* Ver perfil - Roxo */
+
+.acoes-jogador .botao-perfil {
+    background: #3B0B6E;
+    color: #ffffff;
+    border: 1px solid #59169e;
+}
+
+.acoes-jogador .botao-perfil:hover {
+    background: #59169e;
+}
+
+/* Editar - Dourado */
+
+.acoes-jogador .botao-editar {
+    background: #E5B317;
+    color: #240744;
+    border: 1px solid #E5B317;
+}
+
+.acoes-jogador .botao-editar:hover {
+    background: #f5c838;
+}
+
+/* Excluir - Bordô */
+
+.acoes-jogador .botao-excluir {
+    background: #82162C;
+    color: #ffffff;
+    border: 1px solid #b82341;
+}
+
+.acoes-jogador .botao-excluir:hover {
+    background: #a31c37;
+}
+
+/* Ações da listagem de jogadores */
+
+.acoes-jogador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.acoes-jogador form {
+    display: contents;
+}
+
+.acoes-jogador a,
+.acoes-jogador button {
+    width: 100px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+/* Ver perfil */
+
+.acoes-jogador .botao-perfil {
+    background: #3B0B6E;
+    color: #ffffff;
+    border: 1px solid #59169e;
+}
+
+.acoes-jogador .botao-perfil:hover {
+    background: #59169e;
+}
+
+/* Editar */
+
+.acoes-jogador .botao-editar {
+    background: #E5B317;
+    color: #240744;
+    border: 1px solid #E5B317;
+}
+
+.acoes-jogador .botao-editar:hover {
+    background: #f5c838;
+}
+
+/* Excluir */
+
+.acoes-jogador .botao-excluir {
+    background: #82162C;
+    color: #ffffff;
+    border: 1px solid #b82341;
+}
+
+.acoes-jogador .botao-excluir:hover {
+    background: #a31c37;
+}
+
+

@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elenco | Real Sanfra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Elenco Real Sanfra</h1>
+    <p>Jogadores cadastrados no clube.</p>
+
+    <a th:href="@{/jogadores/novo}" class="botao-cadastro">
+        + Cadastrar jogador
+    </a>
+
+    <div th:if="${#lists.isEmpty(jogadores)}">
+        <p>Nenhum jogador cadastrado ainda.</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(jogadores)}">
+
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Apelido</th>
+            <th>Posição</th>
+            <th>Telefone</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="jogador : ${jogadores}">
+            <td th:text="${jogador.nome}"></td>
+            <td th:text="${jogador.apelido}"></td>
+            <td th:text="${jogador.posicao}"></td>
+            <td th:text="${jogador.telefone}"></td>
+            <td>
+
+
+            <td>
+                <div class="acoes-jogador">
+
+                    <a class="botao-perfil"
+                       th:href="@{/jogadores/perfil/{id}(id=${jogador.id})}">
+                        Ver perfil
+                    </a>
+
+                    <a class="botao-editar"
+                       th:href="@{/jogadores/editar/{id}(id=${jogador.id})}">
+                        Editar
+                    </a>
+
+                    <form th:action="@{/jogadores/excluir/{id}(id=${jogador.id})}"
+                          method="post"
+                          onsubmit="return confirm('Deseja realmente excluir este jogador?');">
+
+                        <button type="submit" class="botao-excluir">
+                            Excluir
+                        </button>
+
+                    </form>
+
+                </div>
+            </td>
+
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+
+    <a th:href="@{/dashboard}">Voltar ao painel principal</a>
+
+</div>
+
+</body>
+</html>

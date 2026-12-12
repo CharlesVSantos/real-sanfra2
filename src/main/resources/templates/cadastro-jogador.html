@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Jogador | Real Sanfra</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:text="${jogador.id == null ? 'Cadastrar Jogador' : 'Editar Jogador'}">
+        Cadastrar Jogador
+    </h1>
+    <p>Adicione um novo atleta ao elenco do Real Sanfra.</p>
+
+    <form th:action="@{/jogadores/salvar}"
+          th:object="${jogador}"
+          method="post"
+          enctype="multipart/form-data">
+
+        <label>Nome completo</label>
+        <input type="text" th:field="*{nome}"
+               placeholder="Digite o nome completo" required>
+
+        <label>Apelido</label>
+        <input type="text" th:field="*{apelido}"
+               placeholder="Digite o apelido">
+
+        <label>Posição</label>
+        <select th:field="*{posicao}">
+            <option value="">Selecione a posição</option>
+            <option value="Goleiro">Goleiro</option>
+            <option value="Zagueiro">Zagueiro</option>
+            <option value="Lateral">Lateral</option>
+            <option value="Volante">Volante</option>
+            <option value="Meio-campo">Meio-campo</option>
+            <option value="Atacante">Atacante</option>
+        </select>
+
+        <label>Data de nascimento</label>
+        <input type="date" th:field="*{dataNascimento}">
+
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" th:field="*{telefone}"
+               placeholder="(00) 00000-0000">
+
+        <label>Foto do jogador</label>
+
+        <input type="file"
+               name="fotoArquivo"
+               accept="image/jpeg,image/png,image/webp">
+        <div th:if="${jogador.foto != null}">
+            <p>Foto atual:</p>
+
+            <img th:src="@{/uploads/{foto}(foto=${jogador.foto})}"
+                 alt="Foto do jogador"
+                 style="width: 120px; height: 120px; object-fit: cover; border-radius: 10px;">
+        </div>
+
+        <button type="submit"
+                th:text="${jogador.id == null ? 'Cadastrar jogador' : 'Salvar alterações'}">
+            Cadastrar jogador
+        </button>
+
+    </form>
+
+    <a th:href="@{/jogadores}">Voltar para jogadores</a>
+
+</div>
+
+</body>
+</html>
