@@ -37,6 +37,18 @@ public class Jogador {
 
     private Integer presencas = 0;
 
+    @Column
+    private Integer defesa = 0;
+
+    @Column
+    private Integer ataque = 0;
+
+    @Column
+    private Integer velocidade = 0;
+
+    @Column
+    private Integer habilidade = 0;
+
     // Construtor vazio exigido pelo JPA
     public Jogador() {
     }
@@ -129,5 +141,62 @@ public class Jogador {
 
     public void setFoto(String foto) {
         this.foto = foto;
+    }
+    public Integer getDefesa() {
+        return defesa;
+    }
+
+    public void setDefesa(Integer defesa) {
+        this.defesa = defesa;
+    }
+
+    public Integer getAtaque() {
+        return ataque;
+    }
+
+    public void setAtaque(Integer ataque) {
+        this.ataque = ataque;
+    }
+
+    public Integer getVelocidade() {
+        return velocidade;
+    }
+
+    public void setVelocidade(Integer velocidade) {
+        this.velocidade = velocidade;
+    }
+
+    public Integer getHabilidade() {
+        return habilidade;
+    }
+
+    public void setHabilidade(Integer habilidade) {
+        this.habilidade = habilidade;
+    }
+    public int getOverall() {
+        int def = defesa != null ? defesa : 0;
+        int atk = ataque != null ? ataque : 0;
+        int vel = velocidade != null ? velocidade : 0;
+        int hab = habilidade != null ? habilidade : 0;
+
+        return (int) Math.round((def + atk + vel + hab) / 4.0);
+    }
+
+    public String getCategoriaCarta() {
+        int overall = getOverall();
+
+        if (overall >= 85) {
+            return "DIAMANTE";
+        } else if (overall >= 75) {
+            return "OURO";
+        } else if (overall >= 65) {
+            return "PRATA";
+        } else {
+            return "BRONZE";
+        }
+    }
+
+    public String getClasseCarta() {
+        return "carta-" + getCategoriaCarta().toLowerCase();
     }
 }

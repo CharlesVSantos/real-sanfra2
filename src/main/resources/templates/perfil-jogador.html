@@ -17,12 +17,19 @@
     <p>Conheça os números e informações do jogador.</p>
 
     <!-- CARTA DO JOGADOR -->
-    <div class="carta-jogador">
+    <div class="carta-jogador"
+         th:classappend="${jogador.classeCarta}">
+        <div class="carta-holografia"></div>
 
         <div class="carta-topo">
             <div class="carta-identificacao">
                 <span>REAL</span>
                 <strong>SANFRA</strong>
+            </div>
+
+            <div class="carta-overall">
+                <strong th:text="${jogador.overall}">85</strong>
+                <span>OVR</span>
             </div>
 
             <div class="carta-posicao">
@@ -50,6 +57,30 @@
             <span th:text="${jogador.apelido ?: 'REAL SANFRA'}">
                 Apelido
             </span>
+        </div>
+
+        <div class="carta-atributos">
+
+            <div>
+                <strong th:text="${jogador.defesa}">80</strong>
+                <span>DEF</span>
+            </div>
+
+            <div>
+                <strong th:text="${jogador.ataque}">85</strong>
+                <span>ATK</span>
+            </div>
+
+            <div>
+                <strong th:text="${jogador.velocidade}">90</strong>
+                <span>VELO</span>
+            </div>
+
+            <div>
+                <strong th:text="${jogador.habilidade}">88</strong>
+                <span>HAB</span>
+            </div>
+
         </div>
 
         <div class="carta-divisor"></div>

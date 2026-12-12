@@ -40,9 +40,18 @@ public class JogadorController {
 
     @PostMapping("/salvar")
     public String salvar(
+
             @ModelAttribute Jogador jogador,
             @RequestParam(value = "fotoArquivo", required = false)
             MultipartFile fotoArquivo) throws IOException {
+        if (!notaValida(jogador.getDefesa())
+                || !notaValida(jogador.getAtaque())
+                || !notaValida(jogador.getVelocidade())
+                || !notaValida(jogador.getHabilidade())) {
+
+            throw new IllegalArgumentException(
+                    "Os atributos devem ter notas entre 0 e 99.");
+        }
 
         Jogador jogadorSalvo;
 
@@ -94,11 +103,19 @@ public class JogadorController {
             fotoArquivo.transferTo(destino);
 
             jogadorSalvo.setFoto("jogadores/" + nomeArquivo);
+
         }
+
+        jogadorSalvo.setDefesa(jogador.getDefesa());
+        jogadorSalvo.setAtaque(jogador.getAtaque());
+        jogadorSalvo.setVelocidade(jogador.getVelocidade());
+        jogadorSalvo.setHabilidade(jogador.getHabilidade());
 
         jogadorRepository.save(jogadorSalvo);
 
+
         return "redirect:/jogadores";
+
     }
 
     @GetMapping("/editar/{id}")
@@ -125,5 +142,8 @@ public class JogadorController {
 
         model.addAttribute("jogador", jogador);
         return "perfil-jogador";
+    }
+    private boolean notaValida(Integer nota) {
+        return nota != null && nota >= 0 && nota <= 99;
     }
 }

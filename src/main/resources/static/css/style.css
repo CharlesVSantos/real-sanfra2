@@ -838,4 +838,448 @@ footer {
     background: #a31c37;
 }
 
+/* =====================================
+   CARTA DO JOGADOR - REAL SANFRA
+===================================== */
 
+.carta-jogador {
+    width: 340px;
+    max-width: 100%;
+    margin: 35px auto;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #E5B317;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #3B0B6E, #240744 50%, #14070D);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55),
+    inset 0 0 15px rgba(229, 179, 23, 0.15);
+    color: white;
+}
+
+.carta-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.carta-identificacao {
+    display: flex;
+    flex-direction: column;
+    color: #E5B317;
+    line-height: 1.1;
+}
+
+.carta-identificacao span {
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.carta-identificacao strong {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.carta-posicao {
+    padding: 7px 10px;
+    border: 1px solid #E5B317;
+    border-radius: 6px;
+    color: #E5B317;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.carta-foto {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border: 2px solid #E5B317;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #6B1225, #240744);
+}
+
+.carta-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+}
+
+.carta-sem-foto {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    font-weight: bold;
+    color: #E5B317;
+}
+
+.carta-nome {
+    text-align: center;
+    padding: 14px 5px 10px;
+}
+
+.carta-nome h2 {
+    color: #E5B317;
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.carta-nome span {
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.carta-divisor {
+    height: 2px;
+    background: linear-gradient(to right, transparent, #E5B317, transparent);
+    margin: 5px 0 15px;
+}
+
+.carta-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.carta-estatisticas div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.carta-estatisticas strong {
+    color: #E5B317;
+    font-size: 23px;
+}
+
+.carta-estatisticas span {
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.carta-rodape {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(229, 179, 23, 0.5);
+    color: #E5B317;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.perfil-detalhes {
+    margin-top: 35px;
+}
+
+.perfil-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #3B0B6E;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.perfil-voltar:hover {
+    background: #59169e;
+}
+
+@media (max-width: 420px) {
+    .carta-jogador {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .carta-foto {
+        height: 270px;
+    }
+
+    .carta-nome h2 {
+        font-size: 18px;
+    }
+}
+/* ATRIBUTOS DO JOGADOR */
+
+.atributos-jogador {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(59, 11, 110, 0.18);
+    border: 1px solid rgba(229, 179, 23, 0.4);
+    border-radius: 10px;
+}
+
+.atributos-jogador h3 {
+    color: #E5B317;
+    margin-bottom: 8px;
+}
+
+.atributos-jogador p {
+    color: #ccc;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.atributos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.atributos-grid input {
+    width: 100%;
+}
+
+@media (max-width: 500px) {
+    .atributos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* CARTAS COM ACABAMENTO METALIZADO */
+
+.carta-jogador {
+    background-size: 250% 250%;
+    background-position: center;
+    position: relative;
+    isolation: isolate;
+}
+
+/* BRONZE */
+.carta-jogador.carta-bronze {
+    background: linear-gradient(
+            135deg,
+            #59331F 0%,
+            #C18A55 18%,
+            #754323 35%,
+            #E0B17C 50%,
+            #80502D 70%,
+            #422518 100%
+    );
+    border-color: #E2B783;
+    box-shadow: 0 0 18px rgba(193, 138, 85, .35),
+    inset 0 0 18px rgba(255, 226, 184, .25);
+}
+
+/* PRATA */
+.carta-jogador.carta-prata {
+    background: linear-gradient(
+            135deg,
+            #535D68 0%,
+            #DDE2E8 18%,
+            #7B8793 35%,
+            #F5F7FA 50%,
+            #929DA8 70%,
+            #414A54 100%
+    );
+    border-color: #F1F4F7;
+    box-shadow: 0 0 18px rgba(210, 220, 230, .4),
+    inset 0 0 18px rgba(255, 255, 255, .3);
+}
+
+/* OURO */
+.carta-jogador.carta-ouro {
+    background: linear-gradient(
+            135deg,
+            #77500D 0%,
+            #F2CE61 18%,
+            #A87919 35%,
+            #FFF0A6 50%,
+            #B68A27 70%,
+            #684509 100%
+    );
+    border-color: #FFE9A0;
+    box-shadow: 0 0 22px rgba(244, 198, 75, .5),
+    inset 0 0 20px rgba(255, 244, 190, .3);
+}
+
+/* DIAMANTE */
+.carta-jogador.carta-diamante {
+    background: linear-gradient(
+            135deg,
+            #08486D 0%,
+            #56D7F5 18%,
+            #176D9D 35%,
+            #C0F5FF 50%,
+            #328DBB 70%,
+            #103B64 100%
+    );
+    border-color: #A9F2FF;
+    box-shadow: 0 0 25px rgba(74, 215, 255, .55),
+    inset 0 0 22px rgba(207, 250, 255, .35);
+}
+
+/* REFLEXO METÁLICO */
+.carta-jogador::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: linear-gradient(
+            115deg,
+            transparent 15%,
+            rgba(255,255,255,.20) 35%,
+            rgba(255,255,255,.04) 48%,
+            transparent 65%
+    );
+}
+
+/* BRILHO DOS TEXTOS */
+.carta-bronze .carta-overall,
+.carta-bronze .carta-atributos strong,
+.carta-bronze .carta-nome h2 {
+    color: #FFF0D9;
+    text-shadow: 0 1px 3px #59331F;
+}
+
+.carta-prata .carta-overall,
+.carta-prata .carta-atributos strong,
+.carta-prata .carta-nome h2 {
+    color: #FFFFFF;
+    text-shadow: 0 1px 4px #424B55;
+}
+
+.carta-ouro .carta-overall,
+.carta-ouro .carta-atributos strong,
+.carta-ouro .carta-nome h2 {
+    color: #FFF9D7;
+    text-shadow: 0 1px 4px #76500D;
+}
+
+.carta-diamante .carta-overall,
+.carta-diamante .carta-atributos strong,
+.carta-diamante .carta-nome h2 {
+    color: #E5FCFF;
+    text-shadow: 0 1px 5px #075078;
+}
+/* =====================================
+   EFEITO HOLOGRÁFICO DAS CARTAS
+===================================== */
+
+.carta-jogador {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Reflexo holográfico */
+.carta-jogador::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 70%;
+    height: 300%;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.45),
+            rgba(255,255,255,0.08),
+            transparent
+    );
+
+    transform: rotate(25deg);
+    pointer-events: none;
+    z-index: 5;
+    transition: left 0.8s ease;
+}
+
+/* Movimento ao passar o mouse */
+.carta-jogador:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.carta-jogador:hover::after {
+    left: 150%;
+}
+
+/* Brilho especial por categoria */
+
+.carta-bronze:hover {
+    box-shadow: 0 15px 35px rgba(193,138,85,0.55),
+    0 0 25px rgba(224,177,124,0.35);
+}
+
+.carta-prata:hover {
+    box-shadow: 0 15px 35px rgba(220,230,240,0.55),
+    0 0 25px rgba(255,255,255,0.4);
+}
+
+.carta-ouro:hover {
+    box-shadow: 0 15px 40px rgba(244,198,75,0.65),
+    0 0 30px rgba(255,230,130,0.5);
+}
+
+.carta-diamante:hover {
+    box-shadow: 0 15px 45px rgba(74,215,255,0.7),
+    0 0 35px rgba(150,240,255,0.6);
+}
+
+/* Evita movimentos para quem prefere menos animações */
+@media (prefers-reduced-motion: reduce) {
+    .carta-jogador,
+    .carta-jogador::after {
+        transition: none;
+    }
+
+    .carta-jogador:hover {
+        transform: none;
+    }
+}
+/* =====================================
+   HOLOGRAMA INTERATIVO
+===================================== */
+
+.carta-jogador {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+.carta-holografia {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    background:
+            radial-gradient(
+                    circle at var(--mouse-x) var(--mouse-y),
+                    rgba(255,255,255,0.65),
+                    rgba(255,255,255,0.12) 18%,
+                    transparent 42%
+            ),
+            linear-gradient(
+                    125deg,
+                    rgba(255,0,128,0.12),
+                    rgba(0,255,255,0.18),
+                    rgba(255,255,0,0.12),
+                    rgba(150,0,255,0.18)
+            );
+
+    mix-blend-mode: screen;
+}
+
+.carta-jogador:hover .carta-holografia {
+    opacity: 1;
+}

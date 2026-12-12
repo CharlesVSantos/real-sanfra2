@@ -46,6 +46,55 @@
         <label>Telefone / WhatsApp</label>
         <input type="tel" th:field="*{telefone}"
                placeholder="(00) 00000-0000">
+        <div class="atributos-jogador">
+
+            <h3>Atributos do jogador</h3>
+            <p>Defina as notas de 0 a 99 para cada atributo.</p>
+
+            <div class="atributos-grid">
+
+                <div>
+                    <label>Defesa</label>
+                    <input type="number"
+                           th:field="*{defesa}"
+                           min="0"
+                           max="99"
+                           value="0"
+                           required>
+                </div>
+
+                <div>
+                    <label>Ataque</label>
+                    <input type="number"
+                           th:field="*{ataque}"
+                           min="0"
+                           max="99"
+                           value="0"
+                           required>
+                </div>
+
+                <div>
+                    <label>Velocidade</label>
+                    <input type="number"
+                           th:field="*{velocidade}"
+                           min="0"
+                           max="99"
+                           value="0"
+                           required>
+                </div>
+
+                <div>
+                    <label>Habilidade</label>
+                    <input type="number"
+                           th:field="*{habilidade}"
+                           min="0"
+                           max="99"
+                           value="0"
+                           required>
+                </div>
+
+            </div>
+        </div>
 
         <label>Foto do jogador</label>
 
