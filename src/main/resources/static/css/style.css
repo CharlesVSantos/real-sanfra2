@@ -1283,3 +1283,687 @@ footer {
 .carta-jogador:hover .carta-holografia {
     opacity: 1;
 }
+.carta-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carta-escudo {
+    width: 48px;
+    height: 58px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.carta-identificacao div {
+    display: flex;
+    flex-direction: column;
+    color: #E5B317;
+    line-height: 1.1;
+}
+/* =====================================
+   CABEÇALHO ALINHADO DA CARTA
+===================================== */
+
+.carta-topo {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.carta-identificacao {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+.carta-escudo {
+    width: 43px;
+    height: 52px;
+    min-width: 43px;
+    object-fit: contain;
+    display: block;
+}
+
+.carta-identificacao div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.carta-identificacao span {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.carta-identificacao strong {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.carta-overall {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    min-width: 45px;
+}
+
+.carta-overall strong {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.carta-overall span {
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.carta-posicao {
+    white-space: nowrap;
+    padding: 6px 8px;
+    font-size: 10px;
+}
+
+@media (max-width: 380px) {
+    .carta-topo {
+        gap: 5px;
+    }
+
+    .carta-escudo {
+        width: 36px;
+        height: 45px;
+        min-width: 36px;
+    }
+
+    .carta-identificacao strong {
+        font-size: 16px;
+    }
+
+    .carta-overall strong {
+        font-size: 27px;
+    }
+}
+/* Conteúdo da carta acima do efeito holográfico */
+
+.carta-topo,
+.carta-foto,
+.carta-nome,
+.carta-atributos,
+.carta-divisor,
+.carta-estatisticas,
+.carta-rodape {
+    position: relative;
+    z-index: 2;
+}
+
+/* Atributos organizados horizontalmente */
+
+.carta-atributos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.carta-atributos div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.carta-atributos strong {
+    font-size: 21px;
+}
+
+.carta-atributos span {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* =========================================
+   ELENCO REAL SANFRA - GALERIA DE CARTAS
+========================================= */
+
+.elenco-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 25px 30px;
+    background: #14070D;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.elenco-header {
+    min-height: 190px;
+    padding: 25px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid rgba(229,179,23,0.4);
+    border-radius: 14px;
+    background:
+            linear-gradient(90deg, rgba(36,7,68,.96), rgba(20,7,13,.75)),
+            linear-gradient(135deg, #6B1225, #240744);
+    box-shadow: 0 8px 25px rgba(0,0,0,.4);
+}
+
+.elenco-identidade {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.elenco-identidade img {
+    width: 105px;
+    height: 125px;
+    object-fit: contain;
+}
+
+.elenco-identidade h1 {
+    color: #E5B317;
+    font-size: clamp(25px, 4vw, 42px);
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.elenco-identidade p {
+    margin-top: 8px;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* BOTÃO CADASTRO */
+
+.elenco-header .botao-cadastro {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    background: #E5B317;
+    color: #240744;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.elenco-header .botao-cadastro:hover {
+    background: #f5cf4d;
+    transform: translateY(-2px);
+}
+
+/* FILTROS E PESQUISA */
+
+.elenco-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.elenco-filtros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filtro-categoria {
+    min-width: 95px;
+    padding: 11px 17px;
+    border: 1px solid #6B1225;
+    border-radius: 25px;
+    background: #240744;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filtro-categoria:hover,
+.filtro-categoria.ativo {
+    background: #E5B317;
+    color: #240744;
+    border-color: #E5B317;
+}
+
+#pesquisaJogador {
+    width: 260px;
+    max-width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #6B1225;
+    border-radius: 25px;
+    background: #240744;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+#pesquisaJogador:focus {
+    border-color: #E5B317;
+}
+
+#pesquisaJogador::placeholder {
+    color: #c5b7c9;
+}
+
+/* TÍTULO */
+
+.elenco-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 20px;
+}
+
+.elenco-titulo h2 {
+    color: #E5B317;
+    font-size: 25px;
+}
+
+.elenco-titulo span {
+    color: #d8cbdc;
+}
+
+.elenco-titulo strong {
+    color: #E5B317;
+}
+
+/* GRADE DE CARTAS */
+
+.elenco-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 25px 18px;
+    align-items: start;
+    width: 100%;
+}
+
+/* ITEM E CARTA */
+
+.elenco-item {
+    min-width: 0;
+    width: 100%;
+}
+
+.elenco-carta {
+    width: 100%;
+    max-width: 245px;
+    min-height: 340px;
+    margin: 0 auto;
+    padding: 11px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border: 3px solid #E5B317;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #9b642b, #4a2815 55%, #24120c);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(0,0,0,.5);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.elenco-carta:hover {
+    transform: translateY(-7px) scale(1.025);
+    box-shadow: 0 13px 30px rgba(229,179,23,.35);
+}
+
+/* CATEGORIAS METALIZADAS */
+
+.elenco-item.carta-bronze .elenco-carta {
+    border-color: #d99b55;
+    background: linear-gradient(145deg, #d49a55, #71401e 48%, #38200f);
+}
+
+.elenco-item.carta-prata .elenco-carta {
+    border-color: #e5e9f0;
+    background: linear-gradient(145deg, #f0f2f6, #7f899a 48%, #3c4554);
+}
+
+.elenco-item.carta-prata .elenco-carta,
+.elenco-item.carta-prata .elenco-carta strong {
+    color: #ffffff;
+}
+
+.elenco-item.carta-ouro .elenco-carta {
+    border-color: #ffe17b;
+    background: linear-gradient(145deg, #fff0a0, #c28a12 48%, #65400a);
+}
+
+.elenco-item.carta-ouro .elenco-carta {
+    color: #2c1b00;
+}
+
+.elenco-item.carta-diamante .elenco-carta {
+    border-color: #75eaff;
+    background: linear-gradient(145deg, #a8f5ff, #147cae 48%, #102c68);
+}
+
+/* CABEÇALHO DA MINI CARTA */
+
+.elenco-carta-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    min-height: 55px;
+    position: relative;
+    z-index: 2;
+}
+
+.elenco-overall {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+}
+
+.elenco-overall strong {
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.elenco-overall span {
+    font-size: 10px;
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+.elenco-posicao {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.elenco-escudo {
+    width: 34px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* FOTO */
+
+.elenco-foto {
+    width: 100%;
+    height: 175px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(20,7,13,.35);
+    position: relative;
+    z-index: 2;
+}
+
+.elenco-foto img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.elenco-sem-foto {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    font-weight: bold;
+    color: #E5B317;
+}
+
+/* NOME */
+
+.elenco-nome {
+    text-align: center;
+    padding: 10px 2px 7px;
+    position: relative;
+    z-index: 2;
+}
+
+.elenco-nome h3 {
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    margin: 0 0 4px;
+}
+
+.elenco-nome span {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ATRIBUTOS */
+
+.elenco-atributos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    text-align: center;
+    margin-top: auto;
+    padding: 9px 0;
+    border-top: 1px solid rgba(255,255,255,.3);
+    position: relative;
+    z-index: 2;
+}
+
+.elenco-atributos div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.elenco-atributos strong {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.elenco-atributos span {
+    font-size: 9px;
+    font-weight: bold;
+}
+
+/* CATEGORIA */
+
+.elenco-categoria {
+    text-align: center;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255,255,255,.3);
+    position: relative;
+    z-index: 2;
+}
+
+/* AÇÕES */
+
+.elenco-acoes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px auto 0;
+}
+
+.elenco-acoes a,
+.elenco-acoes button {
+    width: 75px;
+    height: 30px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #E5B317;
+    border-radius: 6px;
+    background: #240744;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.elenco-acoes form {
+    margin: 0;
+}
+
+.elenco-acoes button {
+    background: #82162C;
+    border-color: #b82341;
+}
+
+.elenco-acoes a:hover {
+    background: #59169e;
+}
+
+.elenco-acoes button:hover {
+    background: #a31c37;
+}
+
+/* VAZIO E RODAPÉ */
+
+.elenco-vazio {
+    text-align: center;
+    padding: 45px 15px;
+    color: #ffffff;
+}
+
+.elenco-vazio h2,
+.elenco-vazio h3 {
+    color: #E5B317;
+    margin-bottom: 12px;
+}
+
+.elenco-rodape {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(229,179,23,.4);
+    color: #E5B317;
+    font-size: 12px;
+}
+
+.elenco-rodape a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .elenco-container {
+        padding: 18px;
+    }
+
+    .elenco-header {
+        padding: 20px;
+        min-height: 150px;
+    }
+
+    .elenco-controles {
+        align-items: stretch;
+    }
+
+    #pesquisaJogador {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .elenco-grade {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .elenco-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .elenco-identidade img {
+        width: 75px;
+        height: 90px;
+    }
+
+    .elenco-identidade h1 {
+        font-size: 25px;
+    }
+
+    .elenco-filtros {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+    }
+
+    .filtro-categoria {
+        min-width: 0;
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    .elenco-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 10px;
+    }
+
+    .elenco-carta {
+        min-height: 310px;
+        padding: 8px;
+    }
+
+    .elenco-foto {
+        height: 140px;
+    }
+
+    .elenco-overall strong {
+        font-size: 25px;
+    }
+
+    .elenco-nome h3 {
+        font-size: 11px;
+    }
+
+    .elenco-atributos strong {
+        font-size: 13px;
+    }
+
+    .elenco-acoes {
+        gap: 4px;
+    }
+
+    .elenco-acoes a,
+    .elenco-acoes button {
+        width: 65px;
+        font-size: 10px;
+    }
+}

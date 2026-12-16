@@ -4,80 +4,282 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Elenco | Real Sanfra</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<div class="container">
+<div class="elenco-container">
 
-    <h1>Elenco Real Sanfra</h1>
-    <p>Jogadores cadastrados no clube.</p>
+    <!-- CABEÇALHO -->
+    <header class="elenco-header">
 
-    <a th:href="@{/jogadores/novo}" class="botao-cadastro">
-        + Cadastrar jogador
-    </a>
+        <div class="elenco-identidade">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra">
 
-    <div th:if="${#lists.isEmpty(jogadores)}">
-        <p>Nenhum jogador cadastrado ainda.</p>
+            <div>
+                <h1>REAL SANFRA</h1>
+                <p>Elenco oficial do clube</p>
+            </div>
+        </div>
+
+        <a th:href="@{/jogadores/novo}" class="botao-cadastro">
+            + Cadastrar jogador
+        </a>
+
+    </header>
+
+    <!-- FILTROS E PESQUISA -->
+    <section class="elenco-controles">
+
+        <div class="elenco-filtros">
+
+            <button type="button" class="filtro-categoria ativo"
+                    data-filter="todos">Todos</button>
+
+            <button type="button" class="filtro-categoria"
+                    data-filter="bronze">Bronze</button>
+
+            <button type="button" class="filtro-categoria"
+                    data-filter="prata">Prata</button>
+
+            <button type="button" class="filtro-categoria"
+                    data-filter="ouro">Ouro</button>
+
+            <button type="button" class="filtro-categoria"
+                    data-filter="diamante">Diamante</button>
+
+        </div>
+
+        <input type="search"
+               id="pesquisaJogador"
+               placeholder="Buscar jogador...">
+
+    </section>
+
+    <!-- TÍTULO DO ELENCO -->
+    <div class="elenco-titulo">
+        <h2>Nosso elenco</h2>
+        <span>
+            Jogadores: <strong id="totalJogadores"
+                               th:text="${#lists.size(jogadores)}">0</strong>
+        </span>
     </div>
 
-    <table th:if="${not #lists.isEmpty(jogadores)}">
+    <!-- GALERIA -->
+    <section class="elenco-grade"
+             id="gradeJogadores">
 
-        <thead>
-        <tr>
-            <th>Nome</th>
-            <th>Apelido</th>
-            <th>Posição</th>
-            <th>Telefone</th>
-            <th>Ações</th>
-        </tr>
-        </thead>
+        <article class="elenco-item"
+                 th:each="jogador : ${jogadores}"
+                 th:classappend="${jogador.classeCarta}"
+                 th:attr="
+                    data-categoria=${jogador.categoriaCarta},
+                    data-nome=${jogador.nome},
+                    data-apelido=${jogador.apelido},
+                    data-posicao=${jogador.posicao}">
 
-        <tbody>
-        <tr th:each="jogador : ${jogadores}">
-            <td th:text="${jogador.nome}"></td>
-            <td th:text="${jogador.apelido}"></td>
-            <td th:text="${jogador.posicao}"></td>
-            <td th:text="${jogador.telefone}"></td>
-            <td>
+            <!-- CARTA CLICÁVEL -->
+            <a class="elenco-carta"
+               th:href="@{/jogadores/perfil/{id}(id=${jogador.id})}">
 
+                <div class="elenco-carta-topo">
 
-            <td>
-                <div class="acoes-jogador">
+                    <div class="elenco-overall">
+                        <strong th:text="${jogador.overall}">85</strong>
+                        <span>OVR</span>
+                    </div>
 
-                    <a class="botao-perfil"
-                       th:href="@{/jogadores/perfil/{id}(id=${jogador.id})}">
-                        Ver perfil
-                    </a>
+                    <div class="elenco-posicao"
+                         th:text="${jogador.posicao ?: 'ATLETA'}">
+                        ATACANTE
+                    </div>
 
-                    <a class="botao-editar"
-                       th:href="@{/jogadores/editar/{id}(id=${jogador.id})}">
-                        Editar
-                    </a>
-
-                    <form th:action="@{/jogadores/excluir/{id}(id=${jogador.id})}"
-                          method="post"
-                          onsubmit="return confirm('Deseja realmente excluir este jogador?');">
-
-                        <button type="submit" class="botao-excluir">
-                            Excluir
-                        </button>
-
-                    </form>
+                    <img th:src="@{/images/escudo-real-sanfra.png}"
+                         alt="Real Sanfra"
+                         class="elenco-escudo">
 
                 </div>
-            </td>
 
-            </td>
-        </tr>
-        </tbody>
+                <div class="elenco-foto">
 
-    </table>
+                    <img th:if="${jogador.foto != null and !jogador.foto.isEmpty()}"
+                         th:src="@{/uploads/{foto}(foto=${jogador.foto})}"
+                         alt="Foto do jogador">
 
-    <a th:href="@{/dashboard}">Voltar ao painel principal</a>
+                    <div th:unless="${jogador.foto != null and !jogador.foto.isEmpty()}"
+                         class="elenco-sem-foto"
+                         th:text="${jogador.nome.substring(0,1).toUpperCase()}">
+                        J
+                    </div>
+
+                </div>
+
+                <div class="elenco-nome">
+                    <h3 th:text="${jogador.nome}">Nome do jogador</h3>
+                    <span th:text="${jogador.apelido ?: 'REAL SANFRA'}">
+                        Apelido
+                    </span>
+                </div>
+
+                <div class="elenco-atributos">
+
+                    <div>
+                        <strong th:text="${jogador.defesa}">80</strong>
+                        <span>DEF</span>
+                    </div>
+
+                    <div>
+                        <strong th:text="${jogador.ataque}">85</strong>
+                        <span>ATK</span>
+                    </div>
+
+                    <div>
+                        <strong th:text="${jogador.velocidade}">90</strong>
+                        <span>VEL</span>
+                    </div>
+
+                    <div>
+                        <strong th:text="${jogador.habilidade}">88</strong>
+                        <span>HAB</span>
+                    </div>
+
+                </div>
+
+                <div class="elenco-categoria"
+                     th:text="${jogador.categoriaCarta}">
+                    OURO
+                </div>
+
+            </a>
+
+            <!-- AÇÕES -->
+            <div class="elenco-acoes">
+
+                <a th:href="@{/jogadores/editar/{id}(id=${jogador.id})}">
+                    Editar
+                </a>
+
+                <form th:action="@{/jogadores/excluir/{id}(id=${jogador.id})}"
+                      method="post"
+                      onsubmit="return confirm('Deseja realmente excluir este jogador?');">
+
+                    <button type="submit">Excluir</button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <!-- MENSAGEM SEM RESULTADOS -->
+    <div id="semResultados" class="elenco-vazio"
+         th:if="${not #lists.isEmpty(jogadores)}"
+         style="display: none;">
+
+        <h3>Nenhum jogador encontrado</h3>
+        <p>Tente outra pesquisa ou categoria.</p>
+
+    </div>
+
+    <!-- ELENCO VAZIO -->
+    <div class="elenco-vazio"
+         th:if="${#lists.isEmpty(jogadores)}">
+
+        <h2>Nenhum jogador cadastrado</h2>
+        <p>Cadastre os atletas para montar o elenco do Real Sanfra.</p>
+
+        <a th:href="@{/jogadores/novo}" class="botao-cadastro">
+            Cadastrar primeiro jogador
+        </a>
+
+    </div>
+
+    <footer class="elenco-rodape">
+        <a th:href="@{/dashboard}">Voltar ao painel principal</a>
+        <span>REAL SANFRA — CLUBE DE FUTEBOL</span>
+    </footer>
 
 </div>
+
+<!-- FILTROS E PESQUISA -->
+<script>
+    const filtros = document.querySelectorAll(".filtro-categoria");
+    const pesquisa = document.getElementById("pesquisaJogador");
+    const jogadores = document.querySelectorAll(".elenco-item");
+    const total = document.getElementById("totalJogadores");
+    const semResultados = document.getElementById("semResultados");
+
+    let categoriaSelecionada = "todos";
+
+    function normalizar(texto) {
+        return (texto || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function atualizarElenco() {
+
+        const termo = normalizar(pesquisa.value);
+        let quantidade = 0;
+
+        jogadores.forEach(jogador => {
+
+            const categoria = normalizar(jogador.dataset.categoria);
+            const nome = normalizar(jogador.dataset.nome);
+            const apelido = normalizar(jogador.dataset.apelido);
+            const posicao = normalizar(jogador.dataset.posicao);
+
+            const correspondeCategoria =
+                categoriaSelecionada === "todos" ||
+                categoria === categoriaSelecionada;
+
+            const correspondePesquisa =
+                nome.includes(termo) ||
+                apelido.includes(termo) ||
+                posicao.includes(termo);
+
+            const mostrar =
+                correspondeCategoria && correspondePesquisa;
+
+            jogador.style.display = mostrar ? "" : "none";
+
+            if (mostrar) {
+                quantidade++;
+            }
+        });
+
+        total.textContent = quantidade;
+
+        if (semResultados) {
+            semResultados.style.display =
+                quantidade === 0 ? "block" : "none";
+        }
+    }
+
+    filtros.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            filtros.forEach(f => f.classList.remove("ativo"));
+
+            botao.classList.add("ativo");
+
+            categoriaSelecionada = botao.dataset.filter;
+
+            atualizarElenco();
+        });
+
+    });
+
+    pesquisa.addEventListener("input", atualizarElenco);
+</script>
 
 </body>
 </html>

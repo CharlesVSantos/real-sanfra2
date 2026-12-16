@@ -19,20 +19,25 @@
     <!-- CARTA DO JOGADOR -->
     <div class="carta-jogador"
          th:classappend="${jogador.classeCarta}">
+
+        <!-- EFEITO HOLOGRÁFICO -->
         <div class="carta-holografia"></div>
 
-        <div class="carta-identificacao">
+        <!-- CABEÇALHO -->
+        <div class="carta-topo">
 
-            <img th:src="@{/images/escudo-real-sanfra.png}"
-                 alt="Escudo Real Sanfra"
-                 class="carta-escudo">
+            <div class="carta-identificacao">
 
-            <div>
-                <span>REAL</span>
-                <strong>SANFRA</strong>
+                <img th:src="@{/images/escudo-real-sanfra.png}"
+                     alt="Escudo Real Sanfra"
+                     class="carta-escudo">
+
+                <div>
+                    <span>REAL</span>
+                    <strong>SANFRA</strong>
+                </div>
+
             </div>
-
-        </div>
 
             <div class="carta-overall">
                 <strong th:text="${jogador.overall}">85</strong>
@@ -42,8 +47,10 @@
             <div class="carta-posicao">
                 <span th:text="${jogador.posicao ?: 'ATLETA'}">ATLETA</span>
             </div>
+
         </div>
 
+        <!-- FOTO DO JOGADOR -->
         <div class="carta-foto">
 
             <img th:if="${jogador.foto != null and !jogador.foto.isEmpty()}"
@@ -58,14 +65,18 @@
 
         </div>
 
+        <!-- NOME E APELIDO -->
         <div class="carta-nome">
+
             <h2 th:text="${jogador.nome}">Nome do Jogador</h2>
 
             <span th:text="${jogador.apelido ?: 'REAL SANFRA'}">
                 Apelido
             </span>
+
         </div>
 
+        <!-- ATRIBUTOS -->
         <div class="carta-atributos">
 
             <div>
@@ -92,6 +103,7 @@
 
         <div class="carta-divisor"></div>
 
+        <!-- ESTATÍSTICAS -->
         <div class="carta-estatisticas">
 
             <div>
@@ -116,6 +128,7 @@
 
         </div>
 
+        <!-- RODAPÉ -->
         <div class="carta-rodape">
             <span>REAL SANFRA</span>
             <span>CLUBE DE FUTEBOL</span>
@@ -166,6 +179,8 @@
     </div>
 
 </div>
+
+<!-- EFEITO HOLOGRÁFICO INTERATIVO -->
 <script>
     document.querySelectorAll(".carta-jogador").forEach(carta => {
 
