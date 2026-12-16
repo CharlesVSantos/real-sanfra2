@@ -21,11 +21,18 @@
          th:classappend="${jogador.classeCarta}">
         <div class="carta-holografia"></div>
 
-        <div class="carta-topo">
-            <div class="carta-identificacao">
+        <div class="carta-identificacao">
+
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra"
+                 class="carta-escudo">
+
+            <div>
                 <span>REAL</span>
                 <strong>SANFRA</strong>
             </div>
+
+        </div>
 
             <div class="carta-overall">
                 <strong th:text="${jogador.overall}">85</strong>
@@ -159,6 +166,30 @@
     </div>
 
 </div>
+<script>
+    document.querySelectorAll(".carta-jogador").forEach(carta => {
+
+        carta.addEventListener("mousemove", evento => {
+
+            const retangulo = carta.getBoundingClientRect();
+
+            const x = evento.clientX - retangulo.left;
+            const y = evento.clientY - retangulo.top;
+
+            const porcentagemX = (x / retangulo.width) * 100;
+            const porcentagemY = (y / retangulo.height) * 100;
+
+            carta.style.setProperty("--mouse-x", porcentagemX + "%");
+            carta.style.setProperty("--mouse-y", porcentagemY + "%");
+        });
+
+        carta.addEventListener("mouseleave", () => {
+            carta.style.setProperty("--mouse-x", "50%");
+            carta.style.setProperty("--mouse-y", "50%");
+        });
+
+    });
+</script>
 
 </body>
 </html>
