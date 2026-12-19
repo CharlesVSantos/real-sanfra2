@@ -3,6 +3,7 @@ package com.realsanfra.controller;
 
 import com.realsanfra.model.Jogador;
 import com.realsanfra.repository.JogadorRepository;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -20,30 +21,35 @@ public class JogadorController {
     private final JogadorRepository jogadorRepository;
 
     private final Path pastaFotos = Path.of("uploads", "jogadores")
-            .toAbsolutePath().normalize();
+            .toAbsolutePath()
+            .normalize();
 
     public JogadorController(JogadorRepository jogadorRepository) {
         this.jogadorRepository = jogadorRepository;
     }
 
+    // LISTAR JOGADORES
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("jogadores", jogadorRepository.findAll());
         return "jogadores";
     }
 
+    // ABRIR CADASTRO
     @GetMapping("/novo")
     public String novo(Model model) {
         model.addAttribute("jogador", new Jogador());
         return "cadastro-jogador";
     }
 
+    // SALVAR OU EDITAR JOGADOR
     @PostMapping("/salvar")
     public String salvar(
-
             @ModelAttribute Jogador jogador,
             @RequestParam(value = "fotoArquivo", required = false)
             MultipartFile fotoArquivo) throws IOException {
+
+        // VALIDAR ATRIBUTOS
         if (!notaValida(jogador.getDefesa())
                 || !notaValida(jogador.getAtaque())
                 || !notaValida(jogador.getVelocidade())
@@ -55,6 +61,7 @@ public class JogadorController {
 
         Jogador jogadorSalvo;
 
+        // VERIFICAR SE É UMA EDIÇÃO
         if (jogador.getId() != null) {
 
             jogadorSalvo = jogadorRepository.findById(jogador.getId())
@@ -71,14 +78,16 @@ public class JogadorController {
             jogadorSalvo = jogador;
         }
 
+        // ATUALIZAR FOTO, SE UMA NOVA FOR ENVIADA
         if (fotoArquivo != null && !fotoArquivo.isEmpty()) {
 
             String tipo = fotoArquivo.getContentType();
 
             if (tipo == null || !(
-                    tipo.equals("image/jpeg") ||
-                            tipo.equals("image/png") ||
-                            tipo.equals("image/webp"))) {
+                    tipo.equals("image/jpeg")
+                            || tipo.equals("image/png")
+                            || tipo.equals("image/webp"))) {
+
                 throw new IllegalArgumentException(
                         "Envie uma imagem JPG, PNG ou WEBP.");
             }
@@ -89,7 +98,8 @@ public class JogadorController {
                 case "image/jpeg" -> ".jpg";
                 case "image/png" -> ".png";
                 case "image/webp" -> ".webp";
-                default -> throw new IllegalArgumentException("Formato inválido.");
+                default -> throw new IllegalArgumentException(
+                        "Formato inválido.");
             };
 
             String nomeArquivo = UUID.randomUUID() + extensao;
@@ -97,52 +107,63 @@ public class JogadorController {
             Path destino = pastaFotos.resolve(nomeArquivo).normalize();
 
             if (!destino.startsWith(pastaFotos)) {
-                throw new IllegalArgumentException("Caminho de arquivo inválido.");
+                throw new IllegalArgumentException(
+                        "Caminho de arquivo inválido.");
             }
 
             fotoArquivo.transferTo(destino);
 
             jogadorSalvo.setFoto("jogadores/" + nomeArquivo);
-
         }
 
+        // ATUALIZAR ATRIBUTOS INDEPENDENTEMENTE DA FOTO
         jogadorSalvo.setDefesa(jogador.getDefesa());
         jogadorSalvo.setAtaque(jogador.getAtaque());
         jogadorSalvo.setVelocidade(jogador.getVelocidade());
         jogadorSalvo.setHabilidade(jogador.getHabilidade());
 
+        // SALVAR NO BANCO
         jogadorRepository.save(jogadorSalvo);
 
-
         return "redirect:/jogadores";
-
     }
 
+    // EDITAR JOGADOR
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Long id, Model model) {
+
         Jogador jogador = jogadorRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Jogador não encontrado: " + id));
 
         model.addAttribute("jogador", jogador);
+
         return "cadastro-jogador";
     }
 
+    // EXCLUIR JOGADOR
     @PostMapping("/excluir/{id}")
     public String excluir(@PathVariable Long id) {
+
         jogadorRepository.deleteById(id);
+
         return "redirect:/jogadores";
     }
 
+    // VISUALIZAR PERFIL
     @GetMapping("/perfil/{id}")
     public String perfil(@PathVariable Long id, Model model) {
+
         Jogador jogador = jogadorRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Jogador não encontrado: " + id));
 
         model.addAttribute("jogador", jogador);
+
         return "perfil-jogador";
     }
+
+    // VALIDAR NOTAS DE 0 A 99
     private boolean notaValida(Integer nota) {
         return nota != null && nota >= 0 && nota <= 99;
     }

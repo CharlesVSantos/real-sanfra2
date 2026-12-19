@@ -279,6 +279,35 @@
     });
 
     pesquisa.addEventListener("input", atualizarElenco);
+
+
+    // Efeito holográfico seguindo o mouse
+    document.querySelectorAll(".elenco-carta").forEach(carta => {
+
+        carta.addEventListener("mousemove", evento => {
+
+            const retangulo = carta.getBoundingClientRect();
+
+            const x = evento.clientX - retangulo.left;
+            const y = evento.clientY - retangulo.top;
+
+            const porcentagemX = (x / retangulo.width) * 100;
+            const porcentagemY = (y / retangulo.height) * 100;
+
+            carta.style.setProperty("--mouse-x", porcentagemX + "%");
+            carta.style.setProperty("--mouse-y", porcentagemY + "%");
+
+        });
+
+        carta.addEventListener("mouseleave", () => {
+
+            carta.style.setProperty("--mouse-x", "50%");
+            carta.style.setProperty("--mouse-y", "50%");
+
+        });
+
+    });
+
 </script>
 
 </body>
