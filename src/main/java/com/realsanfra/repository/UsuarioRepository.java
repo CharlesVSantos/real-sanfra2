@@ -1,4 +1,5 @@
 
+
 package com.realsanfra.repository;
 
 import com.realsanfra.model.Usuario;
@@ -12,7 +13,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Optional<Usuario> findByNomeUsuario(String nomeUsuario);
 
-    boolean existsByEmail(String email);
+    boolean existsByEmailIgnoreCase(String email);
 
-    boolean existsByNomeUsuario(String nomeUsuario);
+    boolean existsByNomeUsuarioIgnoreCase(String nomeUsuario);
 }
+

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Real Sanfra</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra">
+        </div>
+
+        <h1>REAL SANFRA</h1>
+        <p class="login-subtitulo">SISTEMA DE GESTÃO DO CLUBE</p>
+
+        <div th:if="${param.error}" class="login-mensagem erro">
+            Usuário ou senha inválidos, ou cadastro ainda não aprovado.
+        </div>
+
+        <div th:if="${param.logout}" class="login-mensagem sucesso">
+            Você saiu do sistema com segurança.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="login-campo">
+                <label for="username">Usuário</label>
+                <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                        required>
+            </div>
+
+            <div class="login-campo">
+                <label for="password">Senha</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required>
+            </div>
+
+            <button type="submit" class="login-botao">
+                ENTRAR NO SISTEMA
+            </button>
+
+        </form>
+
+        <div class="login-rodape">
+            <span>REAL SANFRA</span>
+            <p>GESTÃO • COMPROMISSO • UNIÃO</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
