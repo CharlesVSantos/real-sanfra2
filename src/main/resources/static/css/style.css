@@ -1850,3 +1850,492 @@ footer {
 .login-rodape p {
     font-size: 11px;
 }
+
+/* =====================================
+   PAINEL DE APROVAÇÕES DA DIRETORIA
+===================================== */
+
+.aprovacoes-container {
+    min-height: 100vh;
+    padding: 30px 5%;
+    background:
+            radial-gradient(circle at top, #3B0B6E 0%, transparent 35%),
+            #14070D;
+}
+
+.aprovacoes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #4A1224;
+}
+
+.aprovacoes-identidade {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.aprovacoes-identidade img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.aprovacoes-identidade h1 {
+    color: #E5B317;
+    font-size: 22px;
+}
+
+.aprovacoes-identidade p {
+    color: #ccc;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.aprovacoes-voltar {
+    color: #E5B317;
+    text-decoration: none;
+    border: 1px solid #E5B317;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.aprovacoes-voltar:hover {
+    background: #E5B317;
+    color: #14070D;
+}
+
+.aprovacoes-conteudo {
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+.aprovacoes-titulo span {
+    color: #E5B317;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.aprovacoes-titulo h2 {
+    color: white;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.aprovacoes-titulo p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.aprovacoes-resumo {
+    margin: 30px 0;
+}
+
+.aprovacoes-resumo-card {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 10px;
+    padding: 20px 30px;
+    min-width: 210px;
+}
+
+.aprovacoes-resumo-card span {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.aprovacoes-resumo-card strong {
+    color: #E5B317;
+    font-size: 30px;
+}
+
+.aprovacoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.aprovacao-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-left: 4px solid #E5B317;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.aprovacao-informacoes {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.aprovacao-avatar {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #3B0B6E;
+    border: 1px solid #E5B317;
+    border-radius: 50%;
+    color: #E5B317;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.aprovacao-dados h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.aprovacao-dados p {
+    color: #bbb;
+    font-size: 12px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.aprovacao-dados strong {
+    color: #E5B317;
+}
+
+.aprovacao-status span {
+    display: inline-block;
+    background: #6B1225;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.aprovacao-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.aprovacao-acoes form {
+    margin: 0;
+}
+
+.aprovacao-botao {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.aprovacao-botao.aprovar {
+    background: #E5B317;
+    color: #14070D;
+}
+
+.aprovacao-botao.rejeitar {
+    background: #6B1225;
+    color: white;
+}
+
+.aprovacao-botao:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.aprovacoes-vazio {
+    text-align: center;
+    padding: 50px 20px;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 10px;
+}
+
+.aprovacoes-vazio h3 {
+    color: #E5B317;
+    margin-bottom: 10px;
+}
+
+.aprovacoes-vazio p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.aprovacoes-alerta {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.aprovacoes-alerta.sucesso {
+    background: #173d27;
+    color: #b8f5ca;
+    border: 1px solid #286b40;
+}
+
+.aprovacoes-footer {
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 25px 0;
+}
+
+@media (max-width: 650px) {
+    .aprovacoes-container {
+        padding: 20px 15px;
+    }
+
+    .aprovacoes-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .aprovacoes-titulo h2 {
+        font-size: 24px;
+    }
+
+    .aprovacao-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .aprovacao-acoes {
+        width: 100%;
+    }
+
+    .aprovacao-acoes form {
+        flex: 1;
+    }
+
+    .aprovacao-botao {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   CADASTRO DE NOVO JOGADOR
+===================================== */
+
+.cadastro-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    background:
+            radial-gradient(circle at top, #3B0B6E 0%, transparent 40%),
+            #14070D;
+}
+
+.cadastro-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.cadastro-logo img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.cadastro-card h1 {
+    color: #E5B317;
+    font-size: 29px;
+    margin-top: 10px;
+}
+
+.cadastro-subtitulo {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 8px 0 30px;
+}
+
+.cadastro-card form {
+    text-align: left;
+}
+
+.cadastro-card .login-campo {
+    margin-bottom: 18px;
+}
+
+.cadastro-card .login-campo input {
+    width: 100%;
+}
+
+.cadastro-aviso {
+    margin-top: 22px;
+    padding: 15px;
+    background: rgba(59, 11, 110, 0.25);
+    border: 1px solid #3B0B6E;
+    border-radius: 8px;
+}
+
+.cadastro-aviso p {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.cadastro-rodape {
+    margin-top: 25px;
+}
+
+.cadastro-rodape a {
+    color: #E5B317;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cadastro-rodape a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 550px) {
+    .cadastro-card {
+        padding: 28px 20px;
+    }
+
+    .cadastro-logo img {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+/* =====================================
+   PÁGINA DE ACESSO RESTRITO - 403
+===================================== */
+
+.erro403-body {
+    min-height: 100vh;
+    background:
+            radial-gradient(circle at top, #3B0B6E 0%, transparent 40%),
+            #14070D;
+    color: white;
+}
+
+.erro403-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.erro403-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 35px;
+    text-align: center;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+}
+
+.erro403-logo img {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+}
+
+.erro403-codigo {
+    display: block;
+    color: #E5B317;
+    font-size: 76px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.erro403-card h1 {
+    color: white;
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.erro403-linha {
+    width: 65px;
+    height: 3px;
+    background: #E5B317;
+    margin: 22px auto;
+    border-radius: 5px;
+}
+
+.erro403-card p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.erro403-card .erro403-detalhe {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.erro403-botao {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 25px;
+    background: #E5B317;
+    color: #14070D;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.erro403-botao:hover {
+    background: #f5cc45;
+    transform: translateY(-2px);
+}
+
+.erro403-rodape {
+    margin-top: 35px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 550px) {
+    .erro403-card {
+        padding: 35px 22px;
+    }
+
+    .erro403-codigo {
+        font-size: 60px;
+    }
+
+    .erro403-card h1 {
+        font-size: 21px;
+    }
+}

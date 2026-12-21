@@ -12,6 +12,11 @@ public class Jogador {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Vínculo entre o jogador e sua conta de acesso
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", unique = true)
+    private Usuario usuario;
+
     @Column(nullable = false, length = 150)
     private String nome;
 
@@ -63,6 +68,14 @@ public class Jogador {
         this.id = id;
     }
 
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
     public String getNome() {
         return nome;
     }
@@ -103,6 +116,14 @@ public class Jogador {
         this.telefone = telefone;
     }
 
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
+    }
+
     public Integer getGols() {
         return gols;
     }
@@ -135,13 +156,6 @@ public class Jogador {
         this.presencas = presencas;
     }
 
-    public String getFoto() {
-        return foto;
-    }
-
-    public void setFoto(String foto) {
-        this.foto = foto;
-    }
     public Integer getDefesa() {
         return defesa;
     }
@@ -173,13 +187,16 @@ public class Jogador {
     public void setHabilidade(Integer habilidade) {
         this.habilidade = habilidade;
     }
+
     public int getOverall() {
         int def = defesa != null ? defesa : 0;
         int atk = ataque != null ? ataque : 0;
         int vel = velocidade != null ? velocidade : 0;
         int hab = habilidade != null ? habilidade : 0;
 
-        return (int) Math.round((def + atk + vel + hab) / 4.0);
+        return (int) Math.round(
+                (def + atk + vel + hab) / 4.0
+        );
     }
 
     public String getCategoriaCarta() {

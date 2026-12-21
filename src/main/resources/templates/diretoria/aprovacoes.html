@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aprovações | Real Sanfra</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="aprovacoes-container">
+
+    <header class="aprovacoes-header">
+
+        <div class="aprovacoes-identidade">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra">
+
+            <div>
+                <h1>REAL SANFRA</h1>
+                <p>PAINEL DA DIRETORIA</p>
+            </div>
+        </div>
+
+        <a th:href="@{/dashboard}" class="aprovacoes-voltar">
+            VOLTAR AO PAINEL
+        </a>
+
+    </header>
+
+    <main class="aprovacoes-conteudo">
+
+        <section class="aprovacoes-titulo">
+            <span>GESTÃO DE USUÁRIOS</span>
+            <h2>Solicitações de Cadastro</h2>
+            <p>
+                Analise os jogadores que solicitaram acesso
+                ao sistema e aprove ou rejeite cada cadastro.
+            </p>
+        </section>
+
+        <div th:if="${sucesso}"
+             class="aprovacoes-alerta sucesso"
+             th:text="${sucesso}">
+        </div>
+
+        <section class="aprovacoes-resumo">
+
+            <div class="aprovacoes-resumo-card">
+                <span>CADASTROS PENDENTES</span>
+                <strong th:text="${#lists.size(pendentes)}">0</strong>
+            </div>
+
+        </section>
+
+        <section class="aprovacoes-lista">
+
+            <div class="aprovacoes-vazio"
+                 th:if="${#lists.isEmpty(pendentes)}">
+
+                <h3>Nenhuma solicitação pendente</h3>
+
+                <p>
+                    Todos os cadastros foram analisados.
+                    Novas solicitações aparecerão aqui.
+                </p>
+
+            </div>
+
+            <article class="aprovacao-card"
+                     th:each="usuario : ${pendentes}">
+
+                <div class="aprovacao-informacoes">
+
+                    <div class="aprovacao-avatar">
+                        <span th:text="${#strings.substring(usuario.nome, 0, 1)}">
+                            J
+                        </span>
+                    </div>
+
+                    <div class="aprovacao-dados">
+
+                        <h3 th:text="${usuario.nome}">
+                            Nome do jogador
+                        </h3>
+
+                        <p>
+                            <strong>Usuário:</strong>
+                            <span th:text="${usuario.nomeUsuario}"></span>
+                        </p>
+
+                        <p>
+                            <strong>E-mail:</strong>
+                            <span th:text="${usuario.email}"></span>
+                        </p>
+
+                        <p>
+                            <strong>Solicitação:</strong>
+                            <span th:text="${#temporals.format(usuario.dataCadastro, 'dd/MM/yyyy HH:mm')}">
+                            </span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="aprovacao-status">
+                    <span>PENDENTE</span>
+                </div>
+
+                <div class="aprovacao-acoes">
+
+                    <form th:action="@{/diretoria/aprovacoes/{id}/aprovar(id=${usuario.id})}"
+                          method="post">
+
+                        <button type="submit"
+                                class="aprovacao-botao aprovar">
+                            APROVAR
+                        </button>
+
+                    </form>
+
+                    <form th:action="@{/diretoria/aprovacoes/{id}/rejeitar(id=${usuario.id})}"
+                          method="post">
+
+                        <button type="submit"
+                                class="aprovacao-botao rejeitar">
+                            REJEITAR
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer class="aprovacoes-footer">
+        REAL SANFRA • GESTÃO • COMPROMISSO • UNIÃO
+    </footer>
+
+</div>
+
+</body>
+</html>

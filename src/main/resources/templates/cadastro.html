@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro | Real Sanfra</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="login-body">
+
+<div class="cadastro-container">
+
+    <div class="cadastro-card">
+
+        <div class="cadastro-logo">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra">
+        </div>
+
+        <h1>REAL SANFRA</h1>
+
+        <p class="cadastro-subtitulo">
+            CADASTRO DE NOVO JOGADOR
+        </p>
+
+        <div th:if="${erro}"
+             class="login-mensagem erro"
+             th:text="${erro}">
+        </div>
+
+        <form th:action="@{/cadastro}" method="post">
+
+            <div class="login-campo">
+                <label for="nome">Nome completo</label>
+                <input type="text"
+                       id="nome"
+                       name="nome"
+                       placeholder="Digite seu nome completo"
+                       th:value="${nome}"
+                       maxlength="150"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div class="login-campo">
+                <label for="email">E-mail</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Digite seu e-mail"
+                       th:value="${email}"
+                       maxlength="100"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="login-campo">
+                <label for="nomeUsuario">Nome de usuário</label>
+                <input type="text"
+                       id="nomeUsuario"
+                       name="nomeUsuario"
+                       placeholder="Escolha seu usuário"
+                       th:value="${nomeUsuario}"
+                       minlength="3"
+                       maxlength="50"
+                       pattern="[a-zA-Z0-9._-]+"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="login-campo">
+                <label for="senha">Senha</label>
+                <input type="password"
+                       id="senha"
+                       name="senha"
+                       placeholder="Crie uma senha"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <div class="login-campo">
+                <label for="confirmarSenha">Confirmar senha</label>
+                <input type="password"
+                       id="confirmarSenha"
+                       name="confirmarSenha"
+                       placeholder="Digite a senha novamente"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <button type="submit" class="login-botao">
+                SOLICITAR CADASTRO
+            </button>
+
+        </form>
+
+        <div class="cadastro-aviso">
+            <p>
+                Seu cadastro será encaminhado à diretoria
+                para análise e aprovação.
+            </p>
+        </div>
+
+        <div class="cadastro-rodape">
+            <a th:href="@{/login}">
+                Já possui uma conta? Faça login
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

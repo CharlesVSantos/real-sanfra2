@@ -41,6 +41,10 @@ public class Usuario {
     @Column(nullable = false)
     private LocalDateTime dataCadastro;
 
+    // Cadastro esportivo associado à conta
+    @OneToOne(mappedBy = "usuario", fetch = FetchType.LAZY)
+    private Jogador jogador;
+
     @PrePersist
     public void prePersist() {
         if (dataCadastro == null) {
@@ -118,5 +122,13 @@ public class Usuario {
 
     public void setDataCadastro(LocalDateTime dataCadastro) {
         this.dataCadastro = dataCadastro;
+    }
+
+    public Jogador getJogador() {
+        return jogador;
+    }
+
+    public void setJogador(Jogador jogador) {
+        this.jogador = jogador;
     }
 }
