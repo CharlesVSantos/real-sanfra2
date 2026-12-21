@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acesso Restrito | Real Sanfra</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="erro403-body">
+
+<main class="erro403-container">
+
+    <div class="erro403-card">
+
+        <div class="erro403-logo">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra">
+        </div>
+
+        <span class="erro403-codigo">403</span>
+
+        <h1>ACESSO RESTRITO</h1>
+
+        <div class="erro403-linha"></div>
+
+        <p>
+            Você não possui autorização para acessar esta área
+            do Real Sanfra.
+        </p>
+
+        <p class="erro403-detalhe">
+            Esta seção é exclusiva para membros autorizados
+            da diretoria.
+        </p>
+
+        <a th:href="@{/dashboard}" class="erro403-botao">
+            VOLTAR AO PAINEL
+        </a>
+
+        <div class="erro403-rodape">
+            REAL SANFRA • GESTÃO • COMPROMISSO • UNIÃO
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
