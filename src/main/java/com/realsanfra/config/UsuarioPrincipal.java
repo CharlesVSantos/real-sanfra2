@@ -16,11 +16,25 @@ public class UsuarioPrincipal implements UserDetails {
     private final Usuario usuario;
 
     public UsuarioPrincipal(Usuario usuario) {
+
+        if (usuario == null) {
+            throw new IllegalArgumentException(
+                    "O usuário não pode ser nulo."
+            );
+        }
+
+        if (usuario.getPerfil() == null) {
+            throw new IllegalArgumentException(
+                    "O perfil do usuário não pode ser nulo."
+            );
+        }
+
         this.usuario = usuario;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
+
         return List.of(
                 new SimpleGrantedAuthority(
                         "ROLE_" + usuario.getPerfil().name()
