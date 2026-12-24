@@ -2339,3 +2339,132 @@ footer {
         font-size: 21px;
     }
 }
+
+/* =========================================
+   DIRETORIA - REDEFINIÇÃO DE SENHAS
+========================================= */
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logo-area img {
+    width: 85px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.logo-area h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.senhas-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 30px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--painel);
+}
+
+.senhas-container h2 {
+    color: var(--dourado);
+    margin-bottom: 12px;
+}
+
+.senhas-container > p {
+    color: #c9b0b8;
+    margin-bottom: 25px;
+}
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-responsiva table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.tabela-responsiva th {
+    padding: 15px 12px;
+    background: var(--roxo);
+    color: var(--dourado);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela-responsiva td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--borda);
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.tabela-responsiva tr:hover {
+    background: rgba(59, 11, 110, .25);
+}
+
+.tabela-responsiva form {
+    display: block;
+    margin: 0;
+}
+
+.tabela-responsiva button,
+.painel-senha button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--dourado);
+    color: var(--roxo);
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.painel-senha {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid var(--dourado);
+    border-radius: 10px;
+    background: rgba(59, 11, 110, .20);
+}
+
+.painel-senha h3 {
+    color: var(--dourado);
+    margin-bottom: 12px;
+}
+
+.painel-senha strong {
+    display: inline-block;
+    margin: 12px 15px 12px 0;
+    color: #ffffff;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.alerta-sucesso {
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #278653;
+    border-radius: 6px;
+    color: #75e6a5;
+}
+
+.alerta-erro {
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #b82341;
+    border-radius: 6px;
+    color: #ff9292;
+}
+

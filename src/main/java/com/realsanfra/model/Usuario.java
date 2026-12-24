@@ -30,6 +30,9 @@ public class Usuario {
     @Column(nullable = false)
     private String senha;
 
+    @Column(name = "trocar_senha_obrigatorio", nullable = false)
+    private boolean trocarSenhaObrigatorio = false;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private PerfilUsuario perfil = PerfilUsuario.JOGADOR;
@@ -130,5 +133,13 @@ public class Usuario {
 
     public void setJogador(Jogador jogador) {
         this.jogador = jogador;
+    }
+
+    public boolean isTrocarSenhaObrigatorio() {
+        return trocarSenhaObrigatorio;
+    }
+
+    public void setTrocarSenhaObrigatorio(boolean trocarSenhaObrigatorio) {
+        this.trocarSenhaObrigatorio = trocarSenhaObrigatorio;
     }
 }

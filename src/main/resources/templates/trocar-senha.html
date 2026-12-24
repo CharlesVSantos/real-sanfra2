@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Real Sanfra | Trocar Senha</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="login-page">
+
+<main class="login-container">
+
+    <div class="login-logo">
+        <img th:src="@{/images/escudo-real-sanfra.png}"
+             alt="Escudo Real Sanfra">
+    </div>
+
+    <h1>Nova senha</h1>
+
+    <p class="login-descricao">
+        Por segurança, você precisa cadastrar uma nova senha
+        para continuar utilizando o sistema.
+    </p>
+
+    <div th:if="${erro}" class="alerta-erro"
+         th:text="${erro}">
+    </div>
+
+    <div th:if="${sucesso}" class="alerta-sucesso"
+         th:text="${sucesso}">
+    </div>
+
+    <form th:action="@{/trocar-senha}" method="post">
+
+        <div class="form-group">
+            <label for="novaSenha">Nova senha</label>
+
+            <input
+                    type="password"
+                    id="novaSenha"
+                    name="novaSenha"
+                    placeholder="Digite sua nova senha"
+                    minlength="8"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmarSenha">Confirmar nova senha</label>
+
+            <input
+                    type="password"
+                    id="confirmarSenha"
+                    name="confirmarSenha"
+                    placeholder="Digite novamente sua senha"
+                    minlength="8"
+                    maxlength="72"
+                    autocomplete="new-password"
+                    required>
+        </div>
+
+        <button type="submit" class="botao-login">
+            ALTERAR SENHA
+        </button>
+
+    </form>
+
+    <p class="login-seguranca">
+        Real Sanfra — Segurança e acesso protegido.
+    </p>
+
+</main>
+
+</body>
+</html>
