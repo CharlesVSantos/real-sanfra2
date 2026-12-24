@@ -1,4 +1,3 @@
-
 package com.realsanfra.controller;
 
 import com.realsanfra.model.StatusCadastro;
@@ -31,6 +30,7 @@ public class AprovacaoController {
         this.aprovacaoService = aprovacaoService;
     }
 
+    // Lista somente os cadastros pendentes
     @GetMapping
     public String listarPendentes(Model model) {
 
@@ -42,40 +42,78 @@ public class AprovacaoController {
         return "diretoria/aprovacoes";
     }
 
+    // Aprova um cadastro
     @PostMapping("/{id}/aprovar")
     public String aprovar(
             @PathVariable Long id,
             Authentication authentication,
             RedirectAttributes redirectAttributes) {
 
-        aprovacaoService.decidirCadastro(
-                id,
-                StatusCadastro.APROVADO,
-                authentication
-        );
+        try {
 
-        redirectAttributes.addFlashAttribute(
-                "sucesso", "Cadastro aprovado com sucesso!"
-        );
+            aprovacaoService.decidirCadastro(
+                    id,
+                    StatusCadastro.APROVADO,
+                    authentication
+            );
+
+            redirectAttributes.addFlashAttribute(
+                    "sucesso",
+                    "Cadastro aprovado com sucesso!"
+            );
+
+        } catch (SecurityException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    e.getMessage()
+            );
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    e.getMessage()
+            );
+        }
 
         return "redirect:/diretoria/aprovacoes";
     }
 
+    // Rejeita um cadastro
     @PostMapping("/{id}/rejeitar")
     public String rejeitar(
             @PathVariable Long id,
             Authentication authentication,
             RedirectAttributes redirectAttributes) {
 
-        aprovacaoService.decidirCadastro(
-                id,
-                StatusCadastro.REJEITADO,
-                authentication
-        );
+        try {
 
-        redirectAttributes.addFlashAttribute(
-                "sucesso", "Cadastro rejeitado."
-        );
+            aprovacaoService.decidirCadastro(
+                    id,
+                    StatusCadastro.REJEITADO,
+                    authentication
+            );
+
+            redirectAttributes.addFlashAttribute(
+                    "sucesso",
+                    "Cadastro rejeitado."
+            );
+
+        } catch (SecurityException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    e.getMessage()
+            );
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    e.getMessage()
+            );
+        }
 
         return "redirect:/diretoria/aprovacoes";
     }

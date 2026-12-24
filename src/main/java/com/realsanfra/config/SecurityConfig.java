@@ -1,8 +1,12 @@
 
 package com.realsanfra.config;
 
+import com.realsanfra.repository.UsuarioRepository;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,11 +18,27 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-
 public class SecurityConfig {
+
     @Bean
-    public TrocaSenhaFilter trocaSenhaFilter() {
-        return new TrocaSenhaFilter();
+    public TrocaSenhaFilter trocaSenhaFilter(
+            UsuarioRepository usuarioRepository) {
+
+        return new TrocaSenhaFilter(usuarioRepository);
+    }
+
+    // Impede o registro duplicado do filtro pelo Spring Boot.
+    @Bean
+    public FilterRegistrationBean<TrocaSenhaFilter>
+    trocaSenhaFilterRegistration(TrocaSenhaFilter filter) {
+
+        FilterRegistrationBean<TrocaSenhaFilter> registration =
+                new FilterRegistrationBean<>();
+
+        registration.setFilter(filter);
+        registration.setEnabled(false);
+
+        return registration;
     }
 
     @Bean
@@ -28,10 +48,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http,
+            TrocaSenhaFilter trocaSenhaFilter) throws Exception {
 
         http
                 .authorizeHttpRequests(auth -> auth
+
+                        // Rotas públicas
                         .requestMatchers(
                                 "/login",
                                 "/cadastro",
@@ -42,8 +65,23 @@ public class SecurityConfig {
                                 "/favicon.ico",
                                 "/403"
                         ).permitAll()
+
+                        // Proteção da diretoria
+                        .requestMatchers("/diretoria/**")
+                        .hasAnyRole("ADMINISTRADOR", "DIRETORIA")
+
+                        // Proteção das operações de jogadores
+                        .requestMatchers(
+                                "/jogadores/novo",
+                                "/jogadores/salvar",
+                                "/jogadores/editar/**",
+                                "/jogadores/excluir/**"
+                        ).hasAnyRole("ADMINISTRADOR", "DIRETORIA")
+
+                        // Demais rotas exigem autenticação
                         .anyRequest().authenticated()
                 )
+
                 .exceptionHandling(exception ->
                         exception.accessDeniedPage("/403")
                 )
@@ -61,8 +99,9 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
                 );
+
         http.addFilterAfter(
-                trocaSenhaFilter(),
+                trocaSenhaFilter,
                 UsernamePasswordAuthenticationFilter.class
         );
 

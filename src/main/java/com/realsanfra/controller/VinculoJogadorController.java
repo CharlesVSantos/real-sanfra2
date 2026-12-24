@@ -7,6 +7,7 @@ import com.realsanfra.repository.JogadorRepository;
 import com.realsanfra.repository.UsuarioRepository;
 import com.realsanfra.service.VinculoJogadorService;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -33,7 +34,6 @@ public class VinculoJogadorController {
         this.vinculoJogadorService = vinculoJogadorService;
     }
 
-    // ABRIR TELA DE VÍNCULOS
     @GetMapping
     public String listar(Model model) {
 
@@ -53,7 +53,6 @@ public class VinculoJogadorController {
         return "diretoria/vinculos";
     }
 
-    // REALIZAR ASSOCIAÇÃO
     @PostMapping("/vincular")
     public String vincular(
             @RequestParam Long usuarioId,
@@ -72,6 +71,14 @@ public class VinculoJogadorController {
             redirectAttributes.addFlashAttribute(
                     "sucesso",
                     "Conta associada ao jogador com sucesso!"
+            );
+
+        } catch (DataIntegrityViolationException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "erro",
+                    "Não foi possível concluir o vínculo. "
+                            + "A conta ou o jogador pode já estar associado."
             );
 
         } catch (IllegalArgumentException

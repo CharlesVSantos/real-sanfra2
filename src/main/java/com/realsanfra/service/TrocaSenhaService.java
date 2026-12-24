@@ -3,6 +3,7 @@ package com.realsanfra.service;
 
 import com.realsanfra.config.UsuarioPrincipal;
 import com.realsanfra.model.Usuario;
+import com.realsanfra.model.StatusCadastro;
 import com.realsanfra.repository.UsuarioRepository;
 
 import org.springframework.security.core.Authentication;
@@ -32,6 +33,7 @@ public class TrocaSenhaService {
             String confirmarSenha,
             Authentication authentication) {
 
+        // 1. Validar autenticação
         if (authentication == null
                 || !authentication.isAuthenticated()
                 || !(authentication.getPrincipal() instanceof UsuarioPrincipal principal)) {
@@ -39,6 +41,7 @@ public class TrocaSenhaService {
             throw new SecurityException("Sessão não autorizada.");
         }
 
+        // 2. Validar campos
         if (novaSenha == null || confirmarSenha == null
                 || novaSenha.isBlank() || confirmarSenha.isBlank()) {
 
@@ -47,12 +50,14 @@ public class TrocaSenhaService {
             );
         }
 
+        // 3. Confirmar igualdade
         if (!novaSenha.equals(confirmarSenha)) {
             throw new IllegalArgumentException(
                     "As senhas informadas não são iguais."
             );
         }
 
+        // 4. Validar tamanho mínimo
         int quantidadeCaracteres =
                 novaSenha.codePointCount(0, novaSenha.length());
 
@@ -62,6 +67,7 @@ public class TrocaSenhaService {
             );
         }
 
+        // 5. Validar limite do BCrypt
         int tamanhoBytes =
                 novaSenha.getBytes(StandardCharsets.UTF_8).length;
 
@@ -71,18 +77,36 @@ public class TrocaSenhaService {
             );
         }
 
-        Usuario usuario = usuarioRepository.findById(
-                principal.getUsuario().getId()
-        ).orElseThrow(() ->
-                new IllegalArgumentException("Usuário não encontrado.")
-        );
+        // 6. Buscar usuário atualizado no banco
+        Long usuarioId = principal.getUsuario().getId();
 
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Usuário não encontrado.")
+                );
+
+        // 7. Validar situação da conta
+        if (usuario.getStatus() != StatusCadastro.APROVADO) {
+            throw new SecurityException(
+                    "Sua conta não está autorizada a realizar esta operação."
+            );
+        }
+
+        // 8. Confirmar que existe troca obrigatória
         if (!usuario.isTrocarSenhaObrigatorio()) {
             throw new IllegalStateException(
                     "Esta conta não precisa trocar a senha."
             );
         }
 
+        // 9. Impedir reutilização da senha temporária
+        if (passwordEncoder.matches(novaSenha, usuario.getSenha())) {
+            throw new IllegalArgumentException(
+                    "A nova senha deve ser diferente da senha temporária."
+            );
+        }
+
+        // 10. Criptografar nova senha
         String senhaCriptografada =
                 passwordEncoder.encode(novaSenha);
 
@@ -91,7 +115,7 @@ public class TrocaSenhaService {
 
         usuarioRepository.save(usuario);
 
-        // Atualiza os dados do usuário na sessão atual.
+        // 11. Atualizar os dados do usuário na sessão
         principal.getUsuario().setSenha(senhaCriptografada);
         principal.getUsuario().setTrocarSenhaObrigatorio(false);
     }

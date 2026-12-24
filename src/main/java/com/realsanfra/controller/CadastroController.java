@@ -1,4 +1,3 @@
-
 package com.realsanfra.controller;
 
 import com.realsanfra.service.CadastroUsuarioService;
@@ -27,25 +26,42 @@ public class CadastroController {
     // Recebe os dados do formulário
     @PostMapping("/cadastro")
     public String cadastrar(
-            @RequestParam String nome,
-            @RequestParam String email,
-            @RequestParam String nomeUsuario,
-            @RequestParam String senha,
-            @RequestParam String confirmarSenha,
+            @RequestParam(required = false) String nome,
+            @RequestParam(required = false) String email,
+            @RequestParam(required = false) String nomeUsuario,
+            @RequestParam(required = false) String senha,
+            @RequestParam(required = false) String confirmarSenha,
             Model model,
             RedirectAttributes redirectAttributes) {
 
+        // Verifica se as senhas foram preenchidas
+        if (senha == null || senha.isBlank()
+                || confirmarSenha == null || confirmarSenha.isBlank()) {
+
+            model.addAttribute(
+                    "erro",
+                    "Preencha os dois campos de senha."
+            );
+
+            adicionarDadosFormulario(model, nome, email, nomeUsuario);
+
+            return "cadastro";
+        }
+
+        // Verifica se as senhas coincidem
+        if (!senha.equals(confirmarSenha)) {
+
+            model.addAttribute(
+                    "erro",
+                    "As senhas informadas não coincidem."
+            );
+
+            adicionarDadosFormulario(model, nome, email, nomeUsuario);
+
+            return "cadastro";
+        }
+
         try {
-
-            // Verifica se as senhas coincidem
-            if (!senha.equals(confirmarSenha)) {
-
-                model.addAttribute(
-                        "erro", "As senhas informadas não coincidem."
-                );
-
-                return "cadastro";
-            }
 
             cadastroService.cadastrar(
                     nome,
@@ -65,9 +81,7 @@ public class CadastroController {
 
             model.addAttribute("erro", e.getMessage());
 
-            model.addAttribute("nome", nome);
-            model.addAttribute("email", email);
-            model.addAttribute("nomeUsuario", nomeUsuario);
+            adicionarDadosFormulario(model, nome, email, nomeUsuario);
 
             return "cadastro";
 
@@ -79,12 +93,22 @@ public class CadastroController {
                             + "Verifique se o e-mail ou usuário já estão cadastrados."
             );
 
-            model.addAttribute("nome", nome);
-            model.addAttribute("email", email);
-            model.addAttribute("nomeUsuario", nomeUsuario);
+            adicionarDadosFormulario(model, nome, email, nomeUsuario);
 
             return "cadastro";
         }
     }
-}
 
+    // Recupera somente os dados que podem ser reapresentados.
+    // Nunca devolve senhas ao formulário.
+    private void adicionarDadosFormulario(
+            Model model,
+            String nome,
+            String email,
+            String nomeUsuario) {
+
+        model.addAttribute("nome", nome);
+        model.addAttribute("email", email);
+        model.addAttribute("nomeUsuario", nomeUsuario);
+    }
+}

@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Sanfra | Redefinição de Senhas</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Real Sanfra">
+            <h2>REAL SANFRA</h2>
+        </div>
+
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/jogadores}">Jogadores</a>
+            <a th:href="@{/diretoria/aprovacoes}">Aprovações</a>
+            <a th:href="@{/diretoria/vinculos}">Vínculos</a>
+            <a class="active" th:href="@{/diretoria/senhas}">
+                Redefinir senhas
+            </a>
+        </nav>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="botao-excluir">
+                Sair
+            </button>
+        </form>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Redefinição de senhas</h1>
+        </header>
+
+        <section class="senhas-container">
+
+            <h2>Gerenciar contas</h2>
+
+            <p>
+                Selecione uma conta para gerar uma senha temporária.
+                O usuário deverá cadastrar uma nova senha no próximo acesso.
+            </p>
+
+            <div th:if="${mensagemSucesso}" class="alerta-sucesso">
+                <p th:text="${mensagemSucesso}"></p>
+            </div>
+
+            <div th:if="${mensagemErro}" class="alerta-erro">
+                <p th:text="${mensagemErro}"></p>
+            </div>
+
+            <div th:if="${senhaTemporaria}" class="painel-senha">
+                <h3>Senha temporária gerada</h3>
+
+                <p>
+                    Entregue esta senha ao usuário de maneira segura.
+                    Ela não poderá ser recuperada nesta tela depois.
+                </p>
+
+                <strong id="senhaGerada"
+                        th:text="${senhaTemporaria}"></strong>
+
+                <button type="button"
+                        onclick="copiarSenha()">
+                    Copiar senha
+                </button>
+            </div>
+
+            <div class="tabela-responsiva">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Usuário</th>
+                        <th>E-mail</th>
+                        <th>Perfil</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="usuario : ${usuarios}">
+                        <td th:text="${usuario.nome}"></td>
+                        <td th:text="${usuario.nomeUsuario}"></td>
+                        <td th:text="${usuario.email}"></td>
+                        <td th:text="${usuario.perfil}"></td>
+                        <td th:text="${usuario.status}"></td>
+
+                        <td>
+                            <form
+                                    th:action="@{/diretoria/senhas/redefinir/{id}(id=${usuario.id})}"
+                                    method="post"
+                                    onsubmit="return confirm('Deseja realmente gerar uma nova senha temporária para esta conta?');">
+
+                                <button type="submit">
+                                    Redefinir senha
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(usuarios)}">
+                        <td colspan="6">
+                            Nenhuma conta cadastrada.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+    function copiarSenha() {
+        const senha = document.getElementById("senhaGerada").innerText;
+
+        navigator.clipboard.writeText(senha)
+            .then(() => alert("Senha copiada com sucesso!"))
+            .catch(() => alert("Não foi possível copiar a senha."));
+    }
+</script>
+
+</body>
+</html>

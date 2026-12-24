@@ -4,6 +4,7 @@ package com.realsanfra.controller;
 import com.realsanfra.model.Jogador;
 import com.realsanfra.repository.JogadorRepository;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -29,20 +30,29 @@ public class JogadorController {
     }
 
     // LISTAR JOGADORES
+    // Permitido para qualquer usuário autenticado.
     @GetMapping
     public String listar(Model model) {
+
         model.addAttribute("jogadores", jogadorRepository.findAll());
+
         return "jogadores";
     }
 
     // ABRIR CADASTRO
+    // Somente ADMINISTRADOR e DIRETORIA.
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA')")
     @GetMapping("/novo")
     public String novo(Model model) {
+
         model.addAttribute("jogador", new Jogador());
+
         return "cadastro-jogador";
     }
 
     // SALVAR OU EDITAR JOGADOR
+    // Somente ADMINISTRADOR e DIRETORIA.
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA')")
     @PostMapping("/salvar")
     public String salvar(
             @ModelAttribute Jogador jogador,
@@ -56,7 +66,8 @@ public class JogadorController {
                 || !notaValida(jogador.getHabilidade())) {
 
             throw new IllegalArgumentException(
-                    "Os atributos devem ter notas entre 0 e 99.");
+                    "Os atributos devem ter notas entre 0 e 99."
+            );
         }
 
         Jogador jogadorSalvo;
@@ -66,17 +77,28 @@ public class JogadorController {
 
             jogadorSalvo = jogadorRepository.findById(jogador.getId())
                     .orElseThrow(() -> new IllegalArgumentException(
-                            "Jogador não encontrado: " + jogador.getId()));
-
-            jogadorSalvo.setNome(jogador.getNome());
-            jogadorSalvo.setApelido(jogador.getApelido());
-            jogadorSalvo.setPosicao(jogador.getPosicao());
-            jogadorSalvo.setDataNascimento(jogador.getDataNascimento());
-            jogadorSalvo.setTelefone(jogador.getTelefone());
+                            "Jogador não encontrado: " + jogador.getId()
+                    ));
 
         } else {
-            jogadorSalvo = jogador;
+
+            // Cria um objeto novo sem aceitar campos adicionais
+            // enviados diretamente pelo formulário.
+            jogadorSalvo = new Jogador();
         }
+
+        // ATUALIZAR SOMENTE OS CAMPOS PERMITIDOS
+        jogadorSalvo.setNome(jogador.getNome());
+        jogadorSalvo.setApelido(jogador.getApelido());
+        jogadorSalvo.setPosicao(jogador.getPosicao());
+        jogadorSalvo.setDataNascimento(jogador.getDataNascimento());
+        jogadorSalvo.setTelefone(jogador.getTelefone());
+
+        // ATUALIZAR ATRIBUTOS ESPORTIVOS
+        jogadorSalvo.setDefesa(jogador.getDefesa());
+        jogadorSalvo.setAtaque(jogador.getAtaque());
+        jogadorSalvo.setVelocidade(jogador.getVelocidade());
+        jogadorSalvo.setHabilidade(jogador.getHabilidade());
 
         // ATUALIZAR FOTO, SE UMA NOVA FOR ENVIADA
         if (fotoArquivo != null && !fotoArquivo.isEmpty()) {
@@ -89,7 +111,8 @@ public class JogadorController {
                             || tipo.equals("image/webp"))) {
 
                 throw new IllegalArgumentException(
-                        "Envie uma imagem JPG, PNG ou WEBP.");
+                        "Envie uma imagem JPG, PNG ou WEBP."
+                );
             }
 
             Files.createDirectories(pastaFotos);
@@ -99,7 +122,8 @@ public class JogadorController {
                 case "image/png" -> ".png";
                 case "image/webp" -> ".webp";
                 default -> throw new IllegalArgumentException(
-                        "Formato inválido.");
+                        "Formato inválido."
+                );
             };
 
             String nomeArquivo = UUID.randomUUID() + extensao;
@@ -108,19 +132,14 @@ public class JogadorController {
 
             if (!destino.startsWith(pastaFotos)) {
                 throw new IllegalArgumentException(
-                        "Caminho de arquivo inválido.");
+                        "Caminho de arquivo inválido."
+                );
             }
 
             fotoArquivo.transferTo(destino);
 
             jogadorSalvo.setFoto("jogadores/" + nomeArquivo);
         }
-
-        // ATUALIZAR ATRIBUTOS INDEPENDENTEMENTE DA FOTO
-        jogadorSalvo.setDefesa(jogador.getDefesa());
-        jogadorSalvo.setAtaque(jogador.getAtaque());
-        jogadorSalvo.setVelocidade(jogador.getVelocidade());
-        jogadorSalvo.setHabilidade(jogador.getHabilidade());
 
         // SALVAR NO BANCO
         jogadorRepository.save(jogadorSalvo);
@@ -129,12 +148,17 @@ public class JogadorController {
     }
 
     // EDITAR JOGADOR
+    // Somente ADMINISTRADOR e DIRETORIA.
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA')")
     @GetMapping("/editar/{id}")
-    public String editar(@PathVariable Long id, Model model) {
+    public String editar(
+            @PathVariable Long id,
+            Model model) {
 
         Jogador jogador = jogadorRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Jogador não encontrado: " + id));
+                        "Jogador não encontrado: " + id
+                ));
 
         model.addAttribute("jogador", jogador);
 
@@ -142,8 +166,16 @@ public class JogadorController {
     }
 
     // EXCLUIR JOGADOR
+    // Somente ADMINISTRADOR e DIRETORIA.
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA')")
     @PostMapping("/excluir/{id}")
     public String excluir(@PathVariable Long id) {
+
+        if (!jogadorRepository.existsById(id)) {
+            throw new IllegalArgumentException(
+                    "Jogador não encontrado: " + id
+            );
+        }
 
         jogadorRepository.deleteById(id);
 
@@ -151,12 +183,16 @@ public class JogadorController {
     }
 
     // VISUALIZAR PERFIL
+    // Permitido para qualquer usuário autenticado.
     @GetMapping("/perfil/{id}")
-    public String perfil(@PathVariable Long id, Model model) {
+    public String perfil(
+            @PathVariable Long id,
+            Model model) {
 
         Jogador jogador = jogadorRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Jogador não encontrado: " + id));
+                        "Jogador não encontrado: " + id
+                ));
 
         model.addAttribute("jogador", jogador);
 
@@ -165,6 +201,7 @@ public class JogadorController {
 
     // VALIDAR NOTAS DE 0 A 99
     private boolean notaValida(Integer nota) {
+
         return nota != null && nota >= 0 && nota <= 99;
     }
 }

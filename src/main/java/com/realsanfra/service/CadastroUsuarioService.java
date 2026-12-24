@@ -1,4 +1,3 @@
-
 package com.realsanfra.service;
 
 import com.realsanfra.model.PerfilUsuario;
@@ -50,7 +49,7 @@ public class CadastroUsuarioService {
         email = email.trim().toLowerCase(Locale.ROOT);
         nomeUsuario = nomeUsuario.trim().toLowerCase(Locale.ROOT);
 
-        // 3. Validar tamanho
+        // 3. Validar tamanho dos campos
         if (nome.length() > 150
                 || email.length() > 100
                 || nomeUsuario.length() > 50) {
@@ -77,10 +76,9 @@ public class CadastroUsuarioService {
             );
         }
 
-        // 6. Validar senha por quantidade de caracteres
-        int quantidadeCaracteres = senha.codePointCount(
-                0, senha.length()
-        );
+        // 6. Validar quantidade mínima de caracteres da senha
+        int quantidadeCaracteres =
+                senha.codePointCount(0, senha.length());
 
         if (quantidadeCaracteres < 8) {
 
@@ -90,9 +88,8 @@ public class CadastroUsuarioService {
         }
 
         // 7. Validar limite de bytes do BCrypt
-        int tamanhoSenhaBytes = senha.getBytes(
-                StandardCharsets.UTF_8
-        ).length;
+        int tamanhoSenhaBytes =
+                senha.getBytes(StandardCharsets.UTF_8).length;
 
         if (tamanhoSenhaBytes > 72) {
 
@@ -109,7 +106,7 @@ public class CadastroUsuarioService {
             );
         }
 
-        // 9. Verificar usuário duplicado
+        // 9. Verificar nome de usuário duplicado
         if (usuarioRepository.existsByNomeUsuarioIgnoreCase(nomeUsuario)) {
 
             throw new IllegalArgumentException(
@@ -124,13 +121,17 @@ public class CadastroUsuarioService {
         usuario.setEmail(email);
         usuario.setNomeUsuario(nomeUsuario);
 
-        // Criptografar senha
+        // 11. Criptografar senha com BCrypt
         usuario.setSenha(passwordEncoder.encode(senha));
 
-        // Regras obrigatórias de segurança
+        // 12. Regras obrigatórias de segurança
+        // Nenhum cadastro público pode escolher seu próprio perfil.
         usuario.setPerfil(PerfilUsuario.JOGADOR);
+
+        // Todo novo cadastro precisa de aprovação da diretoria.
         usuario.setStatus(StatusCadastro.PENDENTE);
 
+        // 13. Salvar usuário
         return usuarioRepository.save(usuario);
     }
 }

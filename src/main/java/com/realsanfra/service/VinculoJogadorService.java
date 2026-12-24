@@ -1,6 +1,6 @@
-
 package com.realsanfra.service;
 
+import com.realsanfra.config.UsuarioPrincipal;
 import com.realsanfra.model.Jogador;
 import com.realsanfra.model.Usuario;
 import com.realsanfra.model.PerfilUsuario;
@@ -33,65 +33,84 @@ public class VinculoJogadorService {
             Long jogadorId,
             Authentication authentication) {
 
-        // VERIFICAR AUTORIZAÇÃO
+        // 1. Verificar autenticação e identidade do responsável
         if (authentication == null
-                || !authentication.isAuthenticated()) {
+                || !authentication.isAuthenticated()
+                || !(authentication.getPrincipal() instanceof UsuarioPrincipal principal)) {
 
             throw new SecurityException(
-                    "Usuário não autenticado.");
+                    "Usuário não autenticado ou sessão inválida."
+            );
         }
 
-        boolean autorizado = authentication.getAuthorities()
-                .stream()
-                .anyMatch(autoridade ->
-                        autoridade.getAuthority().equals("ROLE_ADMINISTRADOR")
-                                || autoridade.getAuthority().equals("ROLE_DIRETORIA"));
+        // 2. Buscar novamente o responsável no banco
+        Usuario responsavel = usuarioRepository.findById(
+                principal.getUsuario().getId()
+        ).orElseThrow(() ->
+                new SecurityException("Responsável não encontrado.")
+        );
+
+        // 3. Confirmar autorização atual do responsável
+        boolean autorizado =
+                responsavel.getStatus() == StatusCadastro.APROVADO
+                        && (responsavel.getPerfil() == PerfilUsuario.ADMINISTRADOR
+                        || responsavel.getPerfil() == PerfilUsuario.DIRETORIA);
 
         if (!autorizado) {
             throw new SecurityException(
-                    "Somente a diretoria pode realizar associações.");
+                    "Somente administradores e membros aprovados da diretoria podem realizar associações."
+            );
         }
 
-        // BUSCAR A CONTA
+        // 4. Buscar a conta que será vinculada
         Usuario usuario = usuarioRepository.findById(usuarioId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Conta de usuário não encontrada."));
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Conta de usuário não encontrada."
+                        )
+                );
 
-        // BUSCAR O JOGADOR
+        // 5. Buscar o jogador
         Jogador jogador = jogadorRepository.findById(jogadorId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Jogador não encontrado."));
+                .orElseThrow(() ->
+                        new IllegalArgumentException(
+                                "Jogador não encontrado."
+                        )
+                );
 
-        // VERIFICAR SE A CONTA ESTÁ APROVADA
+        // 6. Verificar se a conta está aprovada
         if (usuario.getStatus() != StatusCadastro.APROVADO) {
             throw new IllegalStateException(
-                    "A conta precisa estar aprovada.");
+                    "A conta precisa estar aprovada."
+            );
         }
 
-        // VERIFICAR O PERFIL DA CONTA
+        // 7. Verificar o perfil da conta
         if (usuario.getPerfil() != PerfilUsuario.JOGADOR) {
             throw new IllegalStateException(
-                    "Somente contas com perfil JOGADOR podem ser vinculadas.");
+                    "Somente contas com perfil JOGADOR podem ser vinculadas."
+            );
         }
 
-        // VERIFICAR SE A CONTA JÁ POSSUI UM JOGADOR
+        // 8. Verificar se a conta já possui um jogador
         if (usuario.getJogador() != null) {
             throw new IllegalStateException(
-                    "Esta conta já está vinculada a um jogador.");
+                    "Esta conta já está vinculada a um jogador."
+            );
         }
 
-        // VERIFICAR SE O JOGADOR JÁ POSSUI UMA CONTA
+        // 9. Verificar se o jogador já possui uma conta
         if (jogador.getUsuario() != null) {
             throw new IllegalStateException(
-                    "Este jogador já possui uma conta vinculada.");
+                    "Este jogador já possui uma conta vinculada."
+            );
         }
 
-        // REALIZAR O VÍNCULO
+        // 10. Realizar o vínculo
         jogador.setUsuario(usuario);
         usuario.setJogador(jogador);
 
-        // SALVAR O LADO RESPONSÁVEL PELA CHAVE ESTRANGEIRA
+        // 11. Salvar o lado responsável pela chave estrangeira
         jogadorRepository.save(jogador);
     }
 }
-

@@ -5,7 +5,6 @@ import com.realsanfra.service.TrocaSenhaService;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -19,7 +18,13 @@ public class TrocaSenhaController {
     }
 
     @GetMapping("/trocar-senha")
-    public String exibirFormulario() {
+    public String exibirFormulario(Authentication authentication) {
+
+        if (authentication == null
+                || !authentication.isAuthenticated()) {
+            return "redirect:/login";
+        }
+
         return "trocar-senha";
     }
 
@@ -31,6 +36,12 @@ public class TrocaSenhaController {
             RedirectAttributes redirectAttributes) {
 
         try {
+
+            if (authentication == null
+                    || !authentication.isAuthenticated()) {
+                return "redirect:/login";
+            }
+
             trocaSenhaService.trocarSenha(
                     novaSenha,
                     confirmarSenha,
@@ -44,8 +55,9 @@ public class TrocaSenhaController {
 
             return "redirect:/dashboard";
 
-        } catch (IllegalArgumentException | IllegalStateException |
-                 SecurityException e) {
+        } catch (IllegalArgumentException
+                 | IllegalStateException
+                 | SecurityException e) {
 
             redirectAttributes.addFlashAttribute(
                     "erro",
@@ -56,4 +68,3 @@ public class TrocaSenhaController {
         }
     }
 }
-
