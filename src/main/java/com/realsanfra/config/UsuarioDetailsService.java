@@ -9,6 +9,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+
 @Service
 public class UsuarioDetailsService implements UserDetailsService {
 
@@ -22,8 +24,17 @@ public class UsuarioDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String nomeUsuario)
             throws UsernameNotFoundException {
 
+        if (nomeUsuario == null || nomeUsuario.isBlank()) {
+            throw new UsernameNotFoundException(
+                    "Usuário ou senha inválidos."
+            );
+        }
+
+        String nomeNormalizado =
+                nomeUsuario.trim().toLowerCase(Locale.ROOT);
+
         Usuario usuario = usuarioRepository
-                .findByNomeUsuario(nomeUsuario.toLowerCase().trim())
+                .findByNomeUsuario(nomeNormalizado)
                 .orElseThrow(() ->
                         new UsernameNotFoundException(
                                 "Usuário ou senha inválidos."
