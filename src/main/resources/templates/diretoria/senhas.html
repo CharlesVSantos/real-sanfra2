@@ -1,134 +1,217 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Sanfra | Redefinição de Senhas</title>
+
+    <title>Redefinição de Senhas | Real Sanfra</title>
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
 <div class="layout">
 
-    <aside class="sidebar">
-        <div class="logo-area">
-            <img th:src="@{/images/escudo-real-sanfra.png}"
-                 alt="Real Sanfra">
-            <h2>REAL SANFRA</h2>
-        </div>
+    <!-- MENU LATERAL COMPARTILHADO -->
+    <div th:replace="~{fragments/sidebar :: sidebar('senhas')}"></div>
 
-        <nav>
-            <a th:href="@{/dashboard}">Dashboard</a>
-            <a th:href="@{/jogadores}">Jogadores</a>
-            <a th:href="@{/diretoria/aprovacoes}">Aprovações</a>
-            <a th:href="@{/diretoria/vinculos}">Vínculos</a>
-            <a class="active" th:href="@{/diretoria/senhas}">
-                Redefinir senhas
-            </a>
-        </nav>
-
-        <form th:action="@{/logout}" method="post">
-            <button type="submit" class="botao-excluir">
-                Sair
-            </button>
-        </form>
-    </aside>
-
+    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
 
-        <header class="topbar">
-            <h1>Redefinição de senhas</h1>
-        </header>
+        <div class="senhas-pagina">
 
-        <section class="senhas-container">
+            <!-- CABEÇALHO -->
+            <header class="topbar">
 
-            <h2>Gerenciar contas</h2>
+                <div>
+                    <span class="breadcrumb">DIRETORIA / SEGURANÇA</span>
+                    <h1>Redefinição de senhas</h1>
+                </div>
 
-            <p>
-                Selecione uma conta para gerar uma senha temporária.
-                O usuário deverá cadastrar uma nova senha no próximo acesso.
-            </p>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="botao-excluir">
+                        Sair
+                    </button>
+                </form>
 
-            <div th:if="${mensagemSucesso}" class="alerta-sucesso">
-                <p th:text="${mensagemSucesso}"></p>
-            </div>
+            </header>
 
-            <div th:if="${mensagemErro}" class="alerta-erro">
-                <p th:text="${mensagemErro}"></p>
-            </div>
+            <!-- APRESENTAÇÃO -->
+            <section class="welcome">
 
-            <div th:if="${senhaTemporaria}" class="painel-senha">
-                <h3>Senha temporária gerada</h3>
+                <div>
+                    <span class="eyebrow">PAINEL DA DIRETORIA</span>
+
+                    <h2>Gerenciar contas</h2>
+
+                    <p>
+                        Gere senhas temporárias para os usuários.
+                        No próximo acesso, cada usuário deverá cadastrar
+                        uma nova senha pessoal.
+                    </p>
+                </div>
+
+                <div class="welcome-crest">RS</div>
+
+            </section>
+
+            <!-- ATALHOS DA DIRETORIA -->
+            <section class="panel">
+
+                <h3>Gestão de usuários</h3>
+
+                <div class="form-acoes">
+
+                    <a th:href="@{/diretoria/aprovacoes}"
+                       class="voltar-perfil">
+                        Aprovação de cadastros
+                    </a>
+
+                    <a th:href="@{/diretoria/vinculos}"
+                       class="voltar-perfil">
+                        Vínculos de jogadores
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- ÁREA DE GERENCIAMENTO -->
+            <section class="senhas-container">
+
+                <h2>Contas cadastradas</h2>
 
                 <p>
-                    Entregue esta senha ao usuário de maneira segura.
-                    Ela não poderá ser recuperada nesta tela depois.
+                    Selecione uma conta para gerar uma senha temporária.
+                    O usuário deverá cadastrar uma nova senha no próximo acesso.
                 </p>
 
-                <strong id="senhaGerada"
-                        th:text="${senhaTemporaria}"></strong>
+                <!-- MENSAGEM DE SUCESSO -->
+                <div th:if="${mensagemSucesso}"
+                     class="alerta-sucesso">
 
-                <button type="button"
-                        onclick="copiarSenha()">
-                    Copiar senha
-                </button>
-            </div>
+                    <p th:text="${mensagemSucesso}"></p>
 
-            <div class="tabela-responsiva">
+                </div>
 
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Usuário</th>
-                        <th>E-mail</th>
-                        <th>Perfil</th>
-                        <th>Status</th>
-                        <th>Ação</th>
-                    </tr>
-                    </thead>
+                <!-- MENSAGEM DE ERRO -->
+                <div th:if="${mensagemErro}"
+                     class="alerta-erro">
 
-                    <tbody>
-                    <tr th:each="usuario : ${usuarios}">
-                        <td th:text="${usuario.nome}"></td>
-                        <td th:text="${usuario.nomeUsuario}"></td>
-                        <td th:text="${usuario.email}"></td>
-                        <td th:text="${usuario.perfil}"></td>
-                        <td th:text="${usuario.status}"></td>
+                    <p th:text="${mensagemErro}"></p>
 
-                        <td>
-                            <form
-                                    th:action="@{/diretoria/senhas/redefinir/{id}(id=${usuario.id})}"
-                                    method="post"
-                                    onsubmit="return confirm('Deseja realmente gerar uma nova senha temporária para esta conta?');">
+                </div>
 
-                                <button type="submit">
-                                    Redefinir senha
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
+                <!-- SENHA TEMPORÁRIA -->
+                <div th:if="${senhaTemporaria}"
+                     class="painel-senha">
 
-                    <tr th:if="${#lists.isEmpty(usuarios)}">
-                        <td colspan="6">
-                            Nenhuma conta cadastrada.
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
+                    <h3>Senha temporária gerada</h3>
 
-            </div>
+                    <p>
+                        Entregue esta senha ao usuário de maneira segura.
+                        Ela não poderá ser recuperada nesta tela depois.
+                    </p>
 
-        </section>
+                    <strong id="senhaGerada"
+                            th:text="${senhaTemporaria}">
+                    </strong>
+
+                    <button type="button"
+                            onclick="copiarSenha()">
+                        Copiar senha
+                    </button>
+
+                </div>
+
+                <!-- TABELA DE USUÁRIOS -->
+                <div class="tabela-responsiva">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Usuário</th>
+                            <th>E-mail</th>
+                            <th>Perfil</th>
+                            <th>Status</th>
+                            <th>Ação</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="usuario : ${usuarios}">
+
+                            <td th:text="${usuario.nome}"></td>
+
+                            <td th:text="${usuario.nomeUsuario}"></td>
+
+                            <td th:text="${usuario.email}"></td>
+
+                            <td th:text="${usuario.perfil}"></td>
+
+                            <td th:text="${usuario.status}"></td>
+
+                            <td>
+
+                                <form
+                                        th:action="@{/diretoria/senhas/redefinir/{id}(id=${usuario.id})}"
+                                        method="post"
+                                        onsubmit="return confirm('Deseja realmente gerar uma nova senha temporária para esta conta?');">
+
+                                    <button type="submit">
+                                        Redefinir senha
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- LISTA VAZIA -->
+                        <tr th:if="${#lists.isEmpty(usuarios)}">
+
+                            <td colspan="6">
+                                Nenhuma conta cadastrada.
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer>
+                REAL SANFRA FC © 2026 — SISTEMA DE GESTÃO DO CLUBE
+            </footer>
+
+        </div>
 
     </main>
+
 </div>
 
+<!-- COPIAR SENHA -->
 <script>
     function copiarSenha() {
-        const senha = document.getElementById("senhaGerada").innerText;
+
+        const elementoSenha = document.getElementById("senhaGerada");
+
+        if (!elementoSenha) {
+            alert("Nenhuma senha disponível para copiar.");
+            return;
+        }
+
+        const senha = elementoSenha.innerText;
 
         navigator.clipboard.writeText(senha)
             .then(() => alert("Senha copiada com sucesso!"))

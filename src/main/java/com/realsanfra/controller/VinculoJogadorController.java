@@ -1,4 +1,3 @@
-
 package com.realsanfra.controller;
 
 import com.realsanfra.model.PerfilUsuario;
@@ -14,6 +13,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/diretoria/vinculos")
@@ -39,9 +40,13 @@ public class VinculoJogadorController {
 
         model.addAttribute(
                 "usuarios",
-                usuarioRepository.findByStatusAndPerfilAndJogadorIsNull(
+                usuarioRepository.findByStatusAndPerfilInAndJogadorIsNull(
                         StatusCadastro.APROVADO,
-                        PerfilUsuario.JOGADOR
+                        List.of(
+                                PerfilUsuario.JOGADOR,
+                                PerfilUsuario.DIRETORIA,
+                                PerfilUsuario.ADMINISTRADOR
+                        )
                 )
         );
 

@@ -2556,4 +2556,57 @@ footer {
     color: #E5B317;
     text-decoration: none;
 }
+/* =========================================
+   APROVAÇÕES - INTEGRAÇÃO COM MENU LATERAL
+========================================= */
 
+.aprovacoes-pagina {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
+}
+
+.aprovacoes-pagina .topbar {
+    margin-bottom: 30px;
+}
+
+.aprovacoes-pagina .welcome {
+    width: 100%;
+}
+
+.aprovacoes-pagina .aprovacoes-resumo {
+    margin: 30px 0;
+}
+
+.aprovacoes-pagina .aprovacoes-lista {
+    width: 100%;
+}
+
+.aprovacoes-pagina .aprovacao-acoes form {
+    display: block;
+}
+
+.aprovacoes-pagina .aprovacao-botao {
+    margin: 0;
+    cursor: pointer;
+}
+/* DESCRIÇÃO DA TELA DE TROCA DE SENHA */
+
+.troca-senha-descricao {
+    color: #b8a8b0;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 480px) {
+    .troca-senha-descricao {
+        font-size: 12px;
+    }
+}

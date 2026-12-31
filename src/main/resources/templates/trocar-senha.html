@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -11,69 +10,96 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
-<body class="login-page">
+<body class="login-body">
 
 <main class="login-container">
 
-    <div class="login-logo">
-        <img th:src="@{/images/escudo-real-sanfra.png}"
-             alt="Escudo Real Sanfra">
-    </div>
+    <section class="login-card">
 
-    <h1>Nova senha</h1>
-
-    <p class="login-descricao">
-        Por segurança, você precisa cadastrar uma nova senha
-        para continuar utilizando o sistema.
-    </p>
-
-    <div th:if="${erro}" class="alerta-erro"
-         th:text="${erro}">
-    </div>
-
-    <div th:if="${sucesso}" class="alerta-sucesso"
-         th:text="${sucesso}">
-    </div>
-
-    <form th:action="@{/trocar-senha}" method="post">
-
-        <div class="form-group">
-            <label for="novaSenha">Nova senha</label>
-
-            <input
-                    type="password"
-                    id="novaSenha"
-                    name="novaSenha"
-                    placeholder="Digite sua nova senha"
-                    minlength="8"
-                    maxlength="72"
-                    autocomplete="new-password"
-                    required>
+        <!-- ESCUDO -->
+        <div class="login-logo">
+            <img th:src="@{/images/escudo-real-sanfra.png}"
+                 alt="Escudo Real Sanfra">
         </div>
 
-        <div class="form-group">
-            <label for="confirmarSenha">Confirmar nova senha</label>
+        <!-- TÍTULO -->
+        <h1>Nova senha</h1>
 
-            <input
-                    type="password"
-                    id="confirmarSenha"
-                    name="confirmarSenha"
-                    placeholder="Digite novamente sua senha"
-                    minlength="8"
-                    maxlength="72"
-                    autocomplete="new-password"
-                    required>
+        <p class="login-subtitulo">
+            SEGURANÇA DA CONTA
+        </p>
+
+        <p class="troca-senha-descricao">
+            Por segurança, você precisa cadastrar uma nova senha
+            para continuar utilizando o sistema.
+        </p>
+
+        <!-- MENSAGEM DE ERRO -->
+        <div th:if="${erro}"
+             class="login-mensagem erro"
+             th:text="${erro}">
         </div>
 
-        <button type="submit" class="botao-login">
-            ALTERAR SENHA
-        </button>
+        <!-- MENSAGEM DE SUCESSO -->
+        <div th:if="${sucesso}"
+             class="login-mensagem sucesso"
+             th:text="${sucesso}">
+        </div>
 
-    </form>
+        <!-- FORMULÁRIO -->
+        <form th:action="@{/trocar-senha}" method="post">
 
-    <p class="login-seguranca">
-        Real Sanfra — Segurança e acesso protegido.
-    </p>
+            <div class="login-campo">
+
+                <label for="novaSenha">Nova senha</label>
+
+                <input
+                        type="password"
+                        id="novaSenha"
+                        name="novaSenha"
+                        placeholder="Digite sua nova senha"
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password"
+                        required>
+
+            </div>
+
+            <div class="login-campo">
+
+                <label for="confirmarSenha">Confirmar nova senha</label>
+
+                <input
+                        type="password"
+                        id="confirmarSenha"
+                        name="confirmarSenha"
+                        placeholder="Digite novamente sua senha"
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password"
+                        required>
+
+            </div>
+
+            <!-- BOTÃO -->
+            <button type="submit" class="login-botao">
+                ALTERAR SENHA
+            </button>
+
+        </form>
+
+        <!-- RODAPÉ -->
+        <div class="login-rodape">
+
+            REAL SANFRA
+
+            <p>
+                Segurança e acesso protegido.
+            </p>
+
+        </div>
+
+    </section>
 
 </main>
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -15,120 +14,108 @@
 
 <div class="layout">
 
-    <aside class="sidebar">
-
-        <div class="logo-area">
-            <img th:src="@{/images/escudo-real-sanfra.png}"
-                 alt="Escudo Real Sanfra">
-            <h2>REAL SANFRA</h2>
-        </div>
-
-        <nav>
-            <a th:href="@{/dashboard}">Dashboard</a>
-            <a th:href="@{/jogadores}">Elenco</a>
-            <a th:href="@{/diretoria/aprovacoes}">Aprovações</a>
-            <a th:href="@{/diretoria/vinculos}" class="active">
-                Vínculos
-            </a>
-        </nav>
-
-        <form th:action="@{/logout}" method="post">
-            <button type="submit" class="botao-excluir">
-                Sair do sistema
-            </button>
-        </form>
-
-    </aside>
+    <!-- MENU LATERAL COMPARTILHADO -->
+    <div th:replace="~{fragments/sidebar :: sidebar('vinculos')}"></div>
 
     <main class="main-content">
 
-        <header class="topbar">
-            <h1>Associação de jogadores</h1>
-        </header>
+        <div class="container">
 
-        <section class="container">
+            <header class="topbar">
+                <h1>Associação de jogadores</h1>
+            </header>
 
-            <h2>Vincular conta ao jogador</h2>
+            <section class="welcome">
+                <h2>Vincular conta ao jogador</h2>
 
-            <p>
-                Associe uma conta de acesso aprovada ao respectivo
-                cadastro esportivo do elenco.
-            </p>
+                <p>
+                    Associe uma conta de acesso aprovada ao respectivo
+                    cadastro esportivo do elenco.
+                </p>
+            </section>
 
-            <div th:if="${sucesso}"
-                 class="mensagem-sucesso"
-                 th:text="${sucesso}">
-            </div>
+            <section class="panel">
 
-            <div th:if="${erro}"
-                 class="mensagem-erro"
-                 th:text="${erro}">
-            </div>
-
-            <div th:if="${#lists.isEmpty(usuarios)}">
-                <p>Não existem contas aprovadas disponíveis para associação.</p>
-            </div>
-
-            <div th:if="${#lists.isEmpty(jogadores)}">
-                <p>Não existem jogadores disponíveis para associação.</p>
-            </div>
-
-            <form th:if="${not #lists.isEmpty(usuarios) and not #lists.isEmpty(jogadores)}"
-                  th:action="@{/diretoria/vinculos/vincular}"
-                  method="post"
-                  class="formulario-vinculo">
-
-                <div class="campo-formulario">
-
-                    <label for="usuarioId">Conta de acesso</label>
-
-                    <select id="usuarioId"
-                            name="usuarioId"
-                            required>
-
-                        <option value="">Selecione uma conta</option>
-
-                        <option th:each="usuario : ${usuarios}"
-                                th:value="${usuario.id}"
-                                th:text="${usuario.nome + ' (' + usuario.nomeUsuario + ')'}">
-                        </option>
-
-                    </select>
-
+                <div th:if="${sucesso}"
+                     class="mensagem-sucesso"
+                     th:text="${sucesso}">
                 </div>
 
-                <div class="campo-formulario">
-
-                    <label for="jogadorId">Cadastro esportivo</label>
-
-                    <select id="jogadorId"
-                            name="jogadorId"
-                            required>
-
-                        <option value="">Selecione um jogador</option>
-
-                        <option th:each="jogador : ${jogadores}"
-                                th:value="${jogador.id}"
-                                th:text="${jogador.nome}">
-                        </option>
-
-                    </select>
-
+                <div th:if="${erro}"
+                     class="mensagem-erro"
+                     th:text="${erro}">
                 </div>
 
-                <button type="submit" class="botao-cadastro">
-                    Confirmar associação
-                </button>
+                <div th:if="${#lists.isEmpty(usuarios)}">
+                    <p>
+                        Não existem contas aprovadas disponíveis para associação.
+                    </p>
+                </div>
 
-            </form>
+                <div th:if="${#lists.isEmpty(jogadores)}">
+                    <p>
+                        Não existem jogadores disponíveis para associação.
+                    </p>
+                </div>
 
-            <div class="acoes-vinculo">
-                <a th:href="@{/dashboard}">
-                    Voltar ao dashboard
-                </a>
-            </div>
+                <form th:if="${not #lists.isEmpty(usuarios) and not #lists.isEmpty(jogadores)}"
+                      th:action="@{/diretoria/vinculos/vincular}"
+                      method="post"
+                      class="formulario-vinculo">
 
-        </section>
+                    <div class="campo-formulario">
+
+                        <label for="usuarioId">Conta de acesso</label>
+
+                        <select id="usuarioId"
+                                name="usuarioId"
+                                required>
+
+                            <option value="">Selecione uma conta</option>
+
+                            <option th:each="usuario : ${usuarios}"
+                                    th:value="${usuario.id}"
+                                    th:text="${usuario.nome + ' (' + usuario.nomeUsuario + ')'}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo-formulario">
+
+                        <label for="jogadorId">Cadastro esportivo</label>
+
+                        <select id="jogadorId"
+                                name="jogadorId"
+                                required>
+
+                            <option value="">Selecione um jogador</option>
+
+                            <option th:each="jogador : ${jogadores}"
+                                    th:value="${jogador.id}"
+                                    th:text="${jogador.nome}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit" class="botao-cadastro">
+                        Confirmar associação
+                    </button>
+
+                </form>
+
+                <div class="acoes-vinculo">
+                    <a th:href="@{/dashboard}">
+                        Voltar ao dashboard
+                    </a>
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
