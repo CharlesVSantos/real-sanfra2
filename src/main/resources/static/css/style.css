@@ -2467,4 +2467,93 @@ footer {
     border-radius: 6px;
     color: #ff9292;
 }
+.login-cadastro {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.login-cadastro p {
+    color: #ffffff;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.login-cadastro a {
+    color: #E5B317;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.login-cadastro a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* MEU PERFIL DO JOGADOR */
+
+.perfil-foto-atual {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.perfil-foto-atual img,
+.perfil-sem-foto {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #E5B317;
+    box-shadow: 0 0 18px rgba(229, 179, 23, 0.25);
+}
+
+.perfil-sem-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #240744;
+    color: #E5B317;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.perfil-upload-foto {
+    margin: 25px 0;
+    padding: 18px;
+    background: #230B14;
+    border: 1px solid #4A1224;
+    border-radius: 10px;
+}
+
+.perfil-upload-foto small {
+    display: block;
+    margin-top: 10px;
+    color: #ccc;
+}
+
+.btn-salvar-perfil {
+    width: 100%;
+    background: #E5B317;
+    color: #14070D;
+    font-weight: bold;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-salvar-perfil:hover {
+    background: #f5cc3e;
+    transform: translateY(-2px);
+}
+
+.voltar-perfil {
+    display: inline-block;
+    margin-top: 20px;
+    color: #E5B317;
+    text-decoration: none;
+}
 

@@ -1,123 +1,214 @@
+html
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar Jogador | Real Sanfra</title>
+
+    <title>Jogador | Real Sanfra</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<div class="container">
+<div class="layout">
 
-    <h1 th:text="${jogador.id == null ? 'Cadastrar Jogador' : 'Editar Jogador'}">
-        Cadastrar Jogador
-    </h1>
-    <p>Adicione um novo atleta ao elenco do Real Sanfra.</p>
+    <!-- MENU LATERAL COMPARTILHADO -->
+    <div th:replace="~{fragments/sidebar :: sidebar('jogadores')}"></div>
 
-    <form th:action="@{/jogadores/salvar}"
-          th:object="${jogador}"
-          method="post"
-          enctype="multipart/form-data">
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
 
-        <input type="hidden" th:field="*{id}">
+        <div class="container">
 
-        <label>Nome completo</label>
-        <input type="text" th:field="*{nome}"
-               placeholder="Digite o nome completo" required>
-
-        <label>Apelido</label>
-        <input type="text" th:field="*{apelido}"
-               placeholder="Digite o apelido">
-
-        <label>Posição</label>
-        <select th:field="*{posicao}">
-            <option value="">Selecione a posição</option>
-            <option value="Goleiro">Goleiro</option>
-            <option value="Zagueiro">Zagueiro</option>
-            <option value="Lateral">Lateral</option>
-            <option value="Volante">Volante</option>
-            <option value="Meio-campo">Meio-campo</option>
-            <option value="Atacante">Atacante</option>
-        </select>
-
-        <label>Data de nascimento</label>
-        <input type="date" th:field="*{dataNascimento}">
-
-        <label>Telefone / WhatsApp</label>
-        <input type="tel" th:field="*{telefone}"
-               placeholder="(00) 00000-0000">
-        <div class="atributos-jogador">
-
-            <h3>Atributos do jogador</h3>
-            <p>Defina as notas de 0 a 99 para cada atributo.</p>
-
-            <div class="atributos-grid">
-
+            <!-- CABEÇALHO -->
+            <header class="topbar">
                 <div>
-                    <label>Defesa</label>
-                    <input type="number"
-                           th:field="*{defesa}"
-                           min="0"
-                           max="99"
-                           value="0"
-                           required>
+                    <span class="breadcrumb">CLUBE / ELENCO / JOGADORES</span>
+
+                    <h1 th:text="${jogador.id == null ? 'Cadastrar Jogador' : 'Editar Jogador'}">
+                        Cadastrar Jogador
+                    </h1>
+                </div>
+            </header>
+
+            <!-- APRESENTAÇÃO -->
+            <section class="welcome">
+                <div>
+                    <span class="eyebrow">GESTÃO DO ELENCO</span>
+
+                    <h2 th:text="${jogador.id == null ? 'Novo atleta' : 'Atualizar atleta'}">
+                        Novo atleta
+                    </h2>
+
+                    <p>
+                        Adicione ou atualize as informações
+                        do atleta no elenco oficial do Real Sanfra.
+                    </p>
                 </div>
 
-                <div>
-                    <label>Ataque</label>
-                    <input type="number"
-                           th:field="*{ataque}"
-                           min="0"
-                           max="99"
-                           value="0"
-                           required>
-                </div>
+                <div class="welcome-crest">RS</div>
+            </section>
 
-                <div>
-                    <label>Velocidade</label>
-                    <input type="number"
-                           th:field="*{velocidade}"
-                           min="0"
-                           max="99"
-                           value="0"
-                           required>
-                </div>
+            <!-- FORMULÁRIO -->
+            <section class="panel">
 
-                <div>
-                    <label>Habilidade</label>
-                    <input type="number"
-                           th:field="*{habilidade}"
-                           min="0"
-                           max="99"
-                           value="0"
-                           required>
-                </div>
+                <form th:action="@{/jogadores/salvar}"
+                      th:object="${jogador}"
+                      method="post"
+                      enctype="multipart/form-data">
 
-            </div>
+                    <input type="hidden" th:field="*{id}">
+
+                    <h3>Informações pessoais</h3>
+
+                    <label for="nome">Nome completo</label>
+                    <input type="text"
+                           id="nome"
+                           th:field="*{nome}"
+                           maxlength="150"
+                           placeholder="Digite o nome completo"
+                           required>
+
+                    <label for="apelido">Apelido</label>
+                    <input type="text"
+                           id="apelido"
+                           th:field="*{apelido}"
+                           maxlength="60"
+                           placeholder="Digite o apelido">
+
+                    <label for="posicao">Posição</label>
+                    <select id="posicao" th:field="*{posicao}">
+                        <option value="">Selecione a posição</option>
+                        <option value="Goleiro">Goleiro</option>
+                        <option value="Zagueiro">Zagueiro</option>
+                        <option value="Lateral">Lateral</option>
+                        <option value="Volante">Volante</option>
+                        <option value="Meio-campo">Meio-campo</option>
+                        <option value="Atacante">Atacante</option>
+                    </select>
+
+                    <label for="dataNascimento">Data de nascimento</label>
+                    <input type="date"
+                           id="dataNascimento"
+                           th:field="*{dataNascimento}">
+
+                    <label for="telefone">Telefone / WhatsApp</label>
+                    <input type="tel"
+                           id="telefone"
+                           th:field="*{telefone}"
+                           maxlength="20"
+                           placeholder="(00) 00000-0000">
+
+                    <div class="divider"></div>
+
+                    <!-- ATRIBUTOS -->
+                    <div class="atributos-jogador">
+
+                        <h3>Atributos do jogador</h3>
+
+                        <p>Defina as notas de 0 a 99 para cada atributo.</p>
+
+                        <div class="atributos-grid">
+
+                            <div>
+                                <label for="defesa">Defesa</label>
+                                <input type="number"
+                                       id="defesa"
+                                       th:field="*{defesa}"
+                                       min="0"
+                                       max="99"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label for="ataque">Ataque</label>
+                                <input type="number"
+                                       id="ataque"
+                                       th:field="*{ataque}"
+                                       min="0"
+                                       max="99"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label for="velocidade">Velocidade</label>
+                                <input type="number"
+                                       id="velocidade"
+                                       th:field="*{velocidade}"
+                                       min="0"
+                                       max="99"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label for="habilidade">Habilidade</label>
+                                <input type="number"
+                                       id="habilidade"
+                                       th:field="*{habilidade}"
+                                       min="0"
+                                       max="99"
+                                       required>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- FOTO -->
+                    <div class="perfil-upload-foto">
+
+                        <label for="fotoArquivo">Foto do jogador</label>
+
+                        <input type="file"
+                               id="fotoArquivo"
+                               name="fotoArquivo"
+                               accept="image/jpeg,image/png,image/webp">
+
+                        <small>
+                            Formatos permitidos: JPG, PNG e WEBP.
+                            Tamanho máximo: 5 MB.
+                        </small>
+
+                        <div th:if="${jogador.foto != null and !jogador.foto.isEmpty()}">
+
+                            <p>Foto atual:</p>
+
+                            <img th:src="@{/uploads/{foto}(foto=${jogador.foto})}"
+                                 alt="Foto do jogador"
+                                 class="perfil-foto-atual">
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTÕES -->
+                    <div class="form-acoes">
+
+                        <button type="submit"
+                                class="btn-salvar-perfil"
+                                th:text="${jogador.id == null ? 'CADASTRAR JOGADOR' : 'SALVAR ALTERAÇÕES'}">
+                            Cadastrar jogador
+                        </button>
+
+                        <a th:href="@{/jogadores}" class="voltar-perfil">
+                            Voltar para jogadores
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <footer>
+                REAL SANFRA FC © 2026 — SISTEMA DE GESTÃO DO CLUBE
+            </footer>
+
         </div>
 
-        <label>Foto do jogador</label>
-
-        <input type="file"
-               name="fotoArquivo"
-               accept="image/jpeg,image/png,image/webp">
-        <div th:if="${jogador.foto != null}">
-            <p>Foto atual:</p>
-
-            <img th:src="@{/uploads/{foto}(foto=${jogador.foto})}"
-                 alt="Foto do jogador"
-                 style="width: 120px; height: 120px; object-fit: cover; border-radius: 10px;">
-        </div>
-
-        <button type="submit"
-                th:text="${jogador.id == null ? 'Cadastrar jogador' : 'Salvar alterações'}">
-            Cadastrar jogador
-        </button>
-
-    </form>
-
-    <a th:href="@{/jogadores}">Voltar para jogadores</a>
+    </main>
 
 </div>
 

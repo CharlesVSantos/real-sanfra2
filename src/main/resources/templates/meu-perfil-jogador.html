@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil | Real Sanfra</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- MENU LATERAL COMPARTILHADO -->
+    <div th:replace="~{fragments/sidebar :: sidebar('meu-perfil')}"></div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+
+        <div class="container">
+
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">CLUBE / MEU PERFIL</span>
+                    <h1>Meu Perfil</h1>
+                </div>
+
+            </header>
+
+            <section class="welcome">
+
+                <div>
+                    <span class="eyebrow">ÁREA DO ATLETA</span>
+
+                    <h2>Seus dados pessoais</h2>
+
+                    <p>
+                        Atualize suas informações no elenco
+                        oficial do Real Sanfra.
+                    </p>
+                </div>
+
+                <div class="welcome-crest">RS</div>
+
+            </section>
+
+            <!-- FORMULÁRIO -->
+            <section class="panel">
+
+                <form th:action="@{/jogadores/meu-perfil}"
+                      th:object="${jogador}"
+                      method="post"
+                      enctype="multipart/form-data">
+
+                    <!-- FOTO ATUAL -->
+                    <div class="perfil-foto-atual">
+
+                        <img th:if="${jogador.foto != null and !jogador.foto.isEmpty()}"
+                             th:src="@{/uploads/{foto}(foto=${jogador.foto})}"
+                             alt="Minha foto">
+
+                        <div th:unless="${jogador.foto != null and !jogador.foto.isEmpty()}"
+                             class="perfil-sem-foto">
+                            <span>SEM FOTO</span>
+                        </div>
+
+                    </div>
+
+                    <!-- NOME -->
+                    <label for="nome">Nome completo</label>
+
+                    <input type="text"
+                           id="nome"
+                           th:field="*{nome}"
+                           maxlength="150"
+                           placeholder="Digite seu nome completo"
+                           required>
+
+                    <!-- APELIDO -->
+                    <label for="apelido">Apelido</label>
+
+                    <input type="text"
+                           id="apelido"
+                           th:field="*{apelido}"
+                           maxlength="60"
+                           placeholder="Digite seu apelido">
+
+                    <!-- POSIÇÃO -->
+                    <label for="posicao">Posição</label>
+
+                    <select id="posicao" th:field="*{posicao}">
+                        <option value="">Selecione sua posição</option>
+                        <option value="Goleiro">Goleiro</option>
+                        <option value="Zagueiro">Zagueiro</option>
+                        <option value="Lateral">Lateral</option>
+                        <option value="Volante">Volante</option>
+                        <option value="Meio-campo">Meio-campo</option>
+                        <option value="Atacante">Atacante</option>
+                    </select>
+
+                    <!-- DATA DE NASCIMENTO -->
+                    <label for="dataNascimento">Data de nascimento</label>
+
+                    <input type="date"
+                           id="dataNascimento"
+                           th:field="*{dataNascimento}">
+
+                    <!-- TELEFONE -->
+                    <label for="telefone">Telefone / WhatsApp</label>
+
+                    <input type="tel"
+                           id="telefone"
+                           th:field="*{telefone}"
+                           maxlength="20"
+                           placeholder="(00) 00000-0000">
+
+                    <!-- FOTO -->
+                    <div class="perfil-upload-foto">
+
+                        <label for="fotoArquivo">
+                            Alterar foto do perfil
+                        </label>
+
+                        <input type="file"
+                               id="fotoArquivo"
+                               name="fotoArquivo"
+                               accept="image/jpeg,image/png,image/webp">
+
+                        <small>
+                            Formatos permitidos: JPG, PNG e WEBP.
+                            Tamanho máximo: 5 MB.
+                        </small>
+
+                    </div>
+
+                    <!-- SALVAR -->
+                    <button type="submit" class="btn-salvar-perfil">
+                        SALVAR ALTERAÇÕES
+                    </button>
+
+                </form>
+
+                <a th:href="@{/jogadores}" class="voltar-perfil">
+                    Voltar para jogadores
+                </a>
+
+            </section>
+
+            <footer>
+                REAL SANFRA FC © 2026 — SISTEMA DE GESTÃO DO CLUBE
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,10 +1,15 @@
-
 package com.realsanfra.controller;
 
+import com.realsanfra.config.UsuarioPrincipal;
 import com.realsanfra.model.Jogador;
+import com.realsanfra.model.Usuario;
+import com.realsanfra.model.StatusCadastro;
 import com.realsanfra.repository.JogadorRepository;
+import com.realsanfra.repository.UsuarioRepository;
 
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -25,16 +30,22 @@ public class JogadorController {
     private static final long TAMANHO_MAXIMO = 5L * 1024 * 1024;
 
     private final JogadorRepository jogadorRepository;
+    private final UsuarioRepository usuarioRepository;
 
     private final Path pastaFotos = Path.of("uploads", "jogadores")
             .toAbsolutePath()
             .normalize();
 
-    public JogadorController(JogadorRepository jogadorRepository) {
+    public JogadorController(
+            JogadorRepository jogadorRepository,
+            UsuarioRepository usuarioRepository) {
+
         this.jogadorRepository = jogadorRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     // LISTAR JOGADORES
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA', 'JOGADOR')")
     @GetMapping
     public String listar(Model model) {
 
@@ -53,7 +64,7 @@ public class JogadorController {
         return "cadastro-jogador";
     }
 
-    // SALVAR OU EDITAR JOGADOR
+    // SALVAR OU EDITAR JOGADOR PELA DIRETORIA
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA')")
     @PostMapping("/salvar")
     public String salvar(
@@ -87,59 +98,85 @@ public class JogadorController {
             jogadorSalvo = new Jogador();
         }
 
-        // GUARDAR REFERÊNCIA DA FOTO ANTIGA
         String fotoAntiga = jogadorSalvo.getFoto();
 
-        // ATUALIZAR SOMENTE OS CAMPOS PERMITIDOS
+        // ATUALIZAR CAMPOS PESSOAIS
         jogadorSalvo.setNome(jogador.getNome());
         jogadorSalvo.setApelido(jogador.getApelido());
         jogadorSalvo.setPosicao(jogador.getPosicao());
         jogadorSalvo.setDataNascimento(jogador.getDataNascimento());
         jogadorSalvo.setTelefone(jogador.getTelefone());
 
+        // ATUALIZAR ATRIBUTOS ADMINISTRATIVOS
         jogadorSalvo.setDefesa(jogador.getDefesa());
         jogadorSalvo.setAtaque(jogador.getAtaque());
         jogadorSalvo.setVelocidade(jogador.getVelocidade());
         jogadorSalvo.setHabilidade(jogador.getHabilidade());
 
-        Path novaFoto = null;
-
-        // PROCESSAR FOTO, SE UMA NOVA FOR ENVIADA
-        if (fotoArquivo != null && !fotoArquivo.isEmpty()) {
-
-            validarImagem(fotoArquivo);
-
-            Files.createDirectories(pastaFotos);
-
-            String tipo = identificarImagem(fotoArquivo);
-
-            String extensao = switch (tipo) {
-                case "image/jpeg" -> ".jpg";
-                case "image/png" -> ".png";
-                case "image/webp" -> ".webp";
-                default -> throw new IllegalArgumentException(
-                        "Formato de imagem não permitido."
-                );
-            };
-
-            String nomeArquivo = UUID.randomUUID() + extensao;
-
-            novaFoto = pastaFotos.resolve(nomeArquivo).normalize();
-
-            if (!novaFoto.startsWith(pastaFotos)) {
-                throw new IllegalArgumentException(
-                        "Caminho de arquivo inválido."
-                );
-            }
-
-            fotoArquivo.transferTo(novaFoto);
-
-            jogadorSalvo.setFoto("jogadores/" + nomeArquivo);
-        }
+        Path novaFoto = processarFoto(fotoArquivo, jogadorSalvo);
 
         try {
 
             jogadorRepository.save(jogadorSalvo);
+
+        } catch (RuntimeException e) {
+
+            if (novaFoto != null) {
+                Files.deleteIfExists(novaFoto);
+            }
+
+            throw e;
+        }
+
+        // REMOVER FOTO ANTIGA DEPOIS DE SALVAR
+        if (novaFoto != null && fotoAntiga != null) {
+            removerFoto(fotoAntiga);
+        }
+
+        return "redirect:/jogadores";
+    }
+
+    // ABRIR O PERFIL DO PRÓPRIO USUÁRIO
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA', 'JOGADOR')")
+    @GetMapping("/meu-perfil")
+    public String meuPerfil(
+            Authentication authentication,
+            Model model) {
+
+        Jogador jogador = buscarJogadorAutenticado(authentication);
+
+        model.addAttribute("jogador", jogador);
+
+        return "meu-perfil-jogador";
+    }
+
+    // SALVAR ALTERAÇÕES DO PRÓPRIO PERFIL
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA', 'JOGADOR')")
+    @PostMapping("/meu-perfil")
+    public String salvarMeuPerfil(
+            Authentication authentication,
+            @ModelAttribute Jogador dados,
+            @RequestParam(value = "fotoArquivo", required = false)
+            MultipartFile fotoArquivo) throws IOException {
+
+        // LOCALIZAR O JOGADOR PELA CONTA AUTENTICADA
+        Jogador jogador = buscarJogadorAutenticado(authentication);
+
+        String fotoAntiga = jogador.getFoto();
+
+        // ATUALIZAR SOMENTE OS DADOS PESSOAIS PERMITIDOS
+        jogador.setNome(dados.getNome());
+        jogador.setApelido(dados.getApelido());
+        jogador.setTelefone(dados.getTelefone());
+        jogador.setDataNascimento(dados.getDataNascimento());
+        jogador.setPosicao(dados.getPosicao());
+
+        // PROCESSAR FOTO, SE UMA NOVA FOR ENVIADA
+        Path novaFoto = processarFoto(fotoArquivo, jogador);
+
+        try {
+
+            jogadorRepository.save(jogador);
 
         } catch (RuntimeException e) {
 
@@ -151,12 +188,101 @@ public class JogadorController {
             throw e;
         }
 
-        // REMOVER FOTO ANTIGA SOMENTE DEPOIS DE SALVAR
+        // REMOVER FOTO ANTIGA DEPOIS DE SALVAR
         if (novaFoto != null && fotoAntiga != null) {
             removerFoto(fotoAntiga);
         }
 
-        return "redirect:/jogadores";
+        return "redirect:/jogadores/meu-perfil";
+    }
+
+    // LOCALIZAR O JOGADOR DA CONTA AUTENTICADA
+    private Jogador buscarJogadorAutenticado(
+            Authentication authentication) {
+
+        if (authentication == null
+                || !(authentication.getPrincipal()
+                instanceof UsuarioPrincipal principal)) {
+
+            throw new AccessDeniedException(
+                    "Não foi possível identificar o usuário autenticado."
+            );
+        }
+
+        Long usuarioId = principal.getUsuario().getId();
+
+        if (usuarioId == null) {
+            throw new AccessDeniedException(
+                    "A conta autenticada não possui um identificador válido."
+            );
+        }
+
+        // RECARREGAR A CONTA DIRETAMENTE DO BANCO
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new AccessDeniedException(
+                        "Usuário não encontrado."
+                ));
+
+        // CONFIRMAR QUE A CONTA ESTÁ APROVADA
+        if (usuario.getStatus() != StatusCadastro.APROVADO) {
+            throw new AccessDeniedException(
+                    "Sua conta não está aprovada."
+            );
+        }
+
+        if (usuario.getPerfil() == null) {
+            throw new AccessDeniedException(
+                    "O perfil da conta não foi definido."
+            );
+        }
+
+        // BUSCAR O JOGADOR VINCULADO A ESSA CONTA
+        return jogadorRepository.findByUsuario_Id(usuarioId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Sua conta ainda não está vinculada a um jogador. "
+                                + "Entre em contato com a diretoria."
+                ));
+    }
+
+    // PROCESSAR FOTO
+    private Path processarFoto(
+            MultipartFile fotoArquivo,
+            Jogador jogador) throws IOException {
+
+        if (fotoArquivo == null || fotoArquivo.isEmpty()) {
+            return null;
+        }
+
+        validarImagem(fotoArquivo);
+
+        Files.createDirectories(pastaFotos);
+
+        String tipo = identificarImagem(fotoArquivo);
+
+        String extensao = switch (tipo) {
+            case "image/jpeg" -> ".jpg";
+            case "image/png" -> ".png";
+            case "image/webp" -> ".webp";
+            default -> throw new IllegalArgumentException(
+                    "Formato de imagem não permitido."
+            );
+        };
+
+        String nomeArquivo = UUID.randomUUID() + extensao;
+
+        Path novaFoto = pastaFotos.resolve(nomeArquivo).normalize();
+
+        if (!novaFoto.startsWith(pastaFotos)) {
+            throw new IllegalArgumentException(
+                    "Caminho de arquivo inválido."
+            );
+        }
+
+        fotoArquivo.transferTo(novaFoto);
+
+        jogador.setFoto("jogadores/" + nomeArquivo);
+
+        return novaFoto;
     }
 
     // VALIDAR TAMANHO E CONTEÚDO DA IMAGEM
@@ -241,7 +367,11 @@ public class JogadorController {
     private void validarImagemDecodificavel(MultipartFile arquivo)
             throws IOException {
 
-        BufferedImage imagem = ImageIO.read(arquivo.getInputStream());
+        BufferedImage imagem;
+
+        try (InputStream input = arquivo.getInputStream()) {
+            imagem = ImageIO.read(input);
+        }
 
         if (imagem == null) {
             throw new IllegalArgumentException(
@@ -250,7 +380,7 @@ public class JogadorController {
         }
     }
 
-    // EDITAR JOGADOR
+    // EDITAR JOGADOR PELA DIRETORIA
     @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'DIRETORIA')")
     @GetMapping("/editar/{id}")
     public String editar(
@@ -288,7 +418,7 @@ public class JogadorController {
         return "redirect:/jogadores";
     }
 
-    // VISUALIZAR PERFIL
+    // VISUALIZAR PERFIL DE UM JOGADOR
     @GetMapping("/perfil/{id}")
     public String perfil(
             @PathVariable Long id,
@@ -311,13 +441,15 @@ public class JogadorController {
             return;
         }
 
-        String nomeArquivo = caminhoFoto.substring("jogadores/".length());
+        String nomeArquivo =
+                caminhoFoto.substring("jogadores/".length());
 
         if (nomeArquivo.isBlank()
                 || nomeArquivo.contains("/")
                 || nomeArquivo.contains("\\")
                 || nomeArquivo.equals(".")
                 || nomeArquivo.equals("..")) {
+
             return;
         }
 
